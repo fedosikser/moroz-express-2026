@@ -359,6 +359,11 @@
       serious: "../../img/stickers/terminal-01-boot.webp",
       thinking: "../../img/stickers/terminal-02-thinking.webp",
       celebrate: "../../img/stickers/terminal-06-success.webp",
+      excited: "../../img/stickers/terminal-06-success.webp",
+      proud: "../../img/stickers/birch-jar-03-proud.webp",
+      warm: "../../img/stickers/terminal-04-detective.webp",
+      wink: "../../img/stickers/charger-01-flex.webp",
+      radio: "../../img/stickers/terminal-03-glitch.webp",
       panic: "../../img/stickers/terminal-03-glitch.webp",
       surprise: "../../img/stickers/terminal-04-detective.webp",
     },
@@ -367,17 +372,31 @@
       proud: "../../img/stickers/charger-01-flex.webp",
       celebrate: "../../img/stickers/charger-06-charged.webp",
       panic: "../../img/stickers/charger-04-warning.webp",
+      surprise: "../../img/stickers/charger-04-warning.webp",
+      warm: "../../img/stickers/reindeer-02-sunglasses-wheel.webp",
+      wink: "../../img/stickers/charger-01-flex.webp",
       thinking: "../../img/stickers/santa-05-phone-think.webp",
     },
     "Автоответчик": {
       celebrate: "../../img/stickers/oil-spray-06-complete.webp",
       wink: "../../img/stickers/oil-spray-04-wink.webp",
       warm: "../../img/stickers/oil-spray-01-salute.webp",
+      laugh: "../../img/stickers/santa-03-spatula-wink.webp",
+      serious: "../../img/stickers/santa-04-detective.webp",
+      thinking: "../../img/stickers/birch-jar-03-proud.webp",
       excited: "../../img/stickers/gift-box-02-sneak.webp",
+    },
+    "Диктор Мороз-ТВ": {
+      news: "../../img/stickers/santa-06-tv-venik.webp",
+      excited: "../../img/stickers/tree-01-trumpet.webp",
+      warm: "../../img/stickers/santa-08-laugh.webp",
     },
   };
 
   function resolveMoodSticker(speaker, mood) {
+    if (data.moodOverrides && data.moodOverrides[mood]) {
+      return data.moodOverrides[mood];
+    }
     if (speaker && MOOD_BY_SPEAKER[speaker] && MOOD_BY_SPEAKER[speaker][mood]) {
       return MOOD_BY_SPEAKER[speaker][mood];
     }
@@ -603,6 +622,9 @@
           voiceAudio.currentTime = ch.start;
         } catch (_) {}
         startVoicePlayback(true);
+        if (ch.id === "finale" && stampOverlay) {
+          stampOverlay.classList.add("is-visible");
+        }
         if (ch.id === "task" && riddlePanel) {
           markFoundAndScroll(false);
         }
@@ -734,6 +756,9 @@
       if (voiceDuckActive) {
         voiceDuckActive = false;
         duckPop();
+      }
+      if (stampOverlay && data.stampOnAudioEnd) {
+        stampOverlay.classList.add("is-visible");
       }
       setVoiceUi(false, false);
     });
@@ -999,7 +1024,7 @@
 
   function resolveHintAudio(idx, hint) {
     if (hint && hint.audio) return hint.audio;
-    const prefix = HINT_VOICE_PREFIX[data.id];
+    const prefix = data.hintPrefix || HINT_VOICE_PREFIX[data.id];
     const suffix = HINT_VOICE_SUFFIX[idx];
     if (!prefix || !suffix) return null;
     return "../../audio/hints/hint-" + prefix + "-" + suffix + ".mp3";

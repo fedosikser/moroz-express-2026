@@ -118,6 +118,14 @@
   --bg-fallback: #2c1d13;
 }
 
+.theme-finale {
+  --accent: #c9382d;
+  --accent-strong: #9f271e;
+  --dot-color: #3f5f46;
+  --wave-color: #c9382d;
+  --bg-fallback: #251714;
+}
+
 *,
 *::before,
 *::after {
@@ -1421,6 +1429,106 @@ body.has-tester-bar .first-screen {
 .tester-bar .is-disabled {
   opacity: 0.38;
   pointer-events: none;
+}
+
+/* Финальная карточка и карта маршрута */
+.finale-gift-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--paper-warm);
+  border: 2px solid rgba(201, 56, 45, 0.35);
+}
+
+.finale-gift-hero img {
+  flex: 0 0 auto;
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+}
+
+.finale-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--red-deep);
+}
+
+.finale-note {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.route-map {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.route-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: var(--paper-warm);
+  border: 1.5px solid rgba(29, 23, 21, 0.18);
+}
+
+.route-step--finale {
+  background: #fff3d1;
+  border: 2px solid var(--red);
+}
+
+.route-badge {
+  flex: 0 0 auto;
+  min-width: 30px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--parchment);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.route-step--finale .route-badge {
+  background: var(--red);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+
+.route-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.route-info strong {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.route-info span {
+  font-size: 13.5px;
+  line-height: 1.38;
+  color: var(--ink-soft);
 }
 
 /* Футер и нейтральные карточки */
