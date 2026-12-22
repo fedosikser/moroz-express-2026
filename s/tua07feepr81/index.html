@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Пульт тестировщика — ООО «Мороз Экспресс»</title>
+  <link rel="icon" type="image/svg+xml" href="../../img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=PT+Sans:wght@400;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <style>
+    .tester-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #dcecd9;
+      color: #1c3a22;
+      border: 2px solid #3f5f46;
+    }
+    .tester-status-pill.is-off {
+      background: #f5dcd8;
+      color: #6b1a14;
+      border-color: #c9382d;
+    }
+    .stage-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stage-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 46px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: var(--paper-warm);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .stage-link:hover {
+      background: #fff3d6;
+    }
+    .stage-link:active {
+      transform: scale(0.99);
+    }
+    .stage-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--parchment);
+      color: var(--ink-soft);
+    }
+    .tester-tools {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 370px) {
+      .tester-tools { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="theme-neutral">
+  <div class="scene-bg" style="background-image: url('../../img/bg/scene-00-hall.webp');" aria-hidden="true"></div>
+  <div class="scene-vignette" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="station-pill">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Отладка · Режим тестировщика</span>
+      </div>
+    </header>
+
+    <article class="dispatch-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <span class="tester-status-pill" id="testerStatusPill">✓ Режим теста ВКЛЮЧЁН</span>
+        <button class="secondary-btn" id="toggleTesterBtn" type="button" style="min-height:36px;padding:5px 11px;font-size:12.5px;">
+          Выключить
+        </button>
+      </div>
+
+      <h1 class="card-title">Сквозная проверка без QR</h1>
+      <p class="card-lead">
+        При заходе сюда в вашем браузере включилась нижняя панель переключения этапов («← Пред.» / «След. →»). У обычных игроков без этой ссылки панели нет.
+      </p>
+
+      <a class="primary-btn" id="startRunLink" href="../x6ozutl7c9e5/" style="text-decoration:none;">
+        <span>Начать с первого QR (с проверкой звука) →</span>
+      </a>
+
+      <div class="stage-links" id="stageLinks"></div>
+
+      <div class="tester-tools">
+        <button class="secondary-btn" id="testChimeBtn" type="button">Тест звука (дзынь)</button>
+        <button class="secondary-btn" id="resetProgressBtn" type="button">Сбросить подсказки</button>
+      </div>
+      <p id="toolMsg" style="margin:0;font-size:12.5px;color:var(--ink-soft);" hidden></p>
+    </article>
+
+    <footer class="page-footer">
+      ООО «Мороз Экспресс» · Служебный пульт отладки
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var HUB_SLUG = "tua07feepr81";
+      var STAGES = [
+        { id: "start", slug: "x6ozutl7c9e5", title: "Старт · Рация «Мороз-1»" },
+        { id: "point-1", slug: "v6vrw0c8s95f", title: "Точка 1 · Эльфы + Лори" },
+        { id: "point-2", slug: "qdal6xrmkpgj", title: "Точка 2 · Автоответчик" },
+        { id: "point-3", slug: "o52rx4h3lta7", title: "Точка 3 · Терминал" },
+        { id: "point-4", slug: "up0p6xl9qp71", title: "Точка 4 · Бортовой ПК" },
+        { id: "point-5-preview", slug: "vwh01n06l98k", title: "Точка 5 · Мороз-ТВ" }
+      ];
+
+      function activateTester(on) {
+        try {
+          if (on) {
+            localStorage.setItem("moroz_tester_mode", "1");
+            localStorage.setItem("moroz_tester_routes", JSON.stringify({ hubSlug: HUB_SLUG, stages: STAGES }));
+          } else {
+            localStorage.removeItem("moroz_tester_mode");
+          }
+        } catch (_) {}
+        renderStatus();
+      }
+
+      function isTesterOn() {
+        try {
+          return localStorage.getItem("moroz_tester_mode") === "1";
+        } catch (_) {
+          return false;
+        }
+      }
+
+      var pill = document.getElementById("testerStatusPill");
+      var toggleBtn = document.getElementById("toggleTesterBtn");
+      var listEl = document.getElementById("stageLinks");
+      var msgEl = document.getElementById("toolMsg");
+
+      function renderStatus() {
+        var on = isTesterOn();
+        pill.textContent = on ? "✓ Режим теста ВКЛЮЧЁН" : "Режим теста ВЫКЛЮЧЕН";
+        pill.classList.toggle("is-off", !on);
+        toggleBtn.textContent = on ? "Выключить" : "Включить снова";
+      }
+
+      STAGES.forEach(function (s, idx) {
+        var a = document.createElement("a");
+        a.className = "stage-link";
+        a.href = "../" + s.slug + "/";
+        a.innerHTML = '<span>' + s.title + '</span><span class="stage-num">' + (idx + 1) + "/6 →</span>";
+        listEl.appendChild(a);
+      });
+
+      toggleBtn.addEventListener("click", function () {
+        activateTester(!isTesterOn());
+      });
+
+      document.getElementById("testChimeBtn").addEventListener("click", function () {
+        var a = new Audio("../../audio/sfx-found-chime.mp3");
+        a.play().catch(function () {});
+        msgEl.hidden = false;
+        msgEl.textContent = "Прозвучал тестовый звоночек sfx-found-chime.mp3.";
+      });
+
+      document.getElementById("resetProgressBtn").addEventListener("click", function () {
+        try {
+          STAGES.forEach(function (s) {
+            localStorage.removeItem("moroz_state_" + s.id);
+          });
+          localStorage.removeItem("moroz_sound_checked");
+        } catch (_) {}
+        msgEl.hidden = false;
+        msgEl.textContent = "Все открытые подсказки и отметки сброшены.";
+      });
+
+      // Автоматически включаем режим тестировщика при заходе на эту страницу
+      activateTester(true);
+    })();
+  </script>
+</body>
+</html>

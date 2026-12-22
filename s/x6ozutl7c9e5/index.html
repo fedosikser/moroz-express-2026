@@ -17,101 +17,97 @@
   <div class="particles-layer" id="particlesLayer" aria-hidden="true"></div>
 
   <main class="app">
-    <header class="topbar">
-      <div class="station-pill">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span>Рация «Мороз-1» · В эфире</span>
-      </div>
-      <button class="music-btn" id="musicBtn" type="button" aria-pressed="true" aria-label="Включить или выключить фоновую музыку">
-        <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9 18V5l12-2v13"/>
-          <circle cx="6" cy="18" r="3"/>
-          <circle cx="18" cy="16" r="3"/>
-        </svg>
-        <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
-          <path d="M9 18V5l12-2v13"/>
-          <circle cx="6" cy="18" r="3"/>
-          <circle cx="18" cy="16" r="3"/>
-          <line x1="3" y1="3" x2="21" y2="21"/>
-        </svg>
-        <span id="musicLabel">Музыка</span>
-      </button>
-    </header>
+    <div class="first-screen">
+      <header class="topbar">
+        <div class="station-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Рация «Мороз-1» · В эфире</span>
+        </div>
+        <button class="music-btn" id="musicBtn" type="button" aria-pressed="true" aria-label="Фоновая музыка">
+          <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+          <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+            <line x1="3" y1="3" x2="21" y2="21"/>
+          </svg>
+          <span id="musicLabel">Фон</span>
+        </button>
+      </header>
 
-    <section class="hero-stage">
-      <div class="mascot-wrap">
-        <img id="mascotImg" class="mascot-img" src="../../img/stickers/santa-01-radio.webp" alt="Дед Мороз с рацией Мороз-1" width="260" height="228" />
-        <img id="stampOverlay" class="stamp-overlay" src="../../img/stamp-moroz-express.svg" alt="Штамп Доставлено досрочно" />
-      </div>
-    </section>
+      <section class="hero-stage" aria-label="Сцена с Дедом Морозом">
+        <div class="mascot-wrap">
+          <img id="mascotImg" class="mascot-img" src="../../img/stickers/santa-01-radio.webp" alt="Дед Мороз с рацией Мороз-1" width="300" height="300" />
+          <img id="stampOverlay" class="stamp-overlay" src="../../img/stamp-moroz-express.svg" alt="Штамп Доставлено досрочно" />
+        </div>
+      </section>
 
-    <article class="dispatch-card">
-      <h1 class="card-title">Экстренная связь от Д. Мороза</h1>
-      <p class="card-lead">Канал с помехами, но разобрать можно. Включайте звук и слушайте внимательно.</p>
+      <section class="stage-card">
+        <div class="live-subtitle" id="liveSubtitle" aria-live="polite" title="Нажмите, чтобы включить или поставить на паузу">
+          <div class="live-sub-head">
+            <span class="live-sub-speaker" id="liveSubSpeaker">Дед Мороз · Рация</span>
+            <span class="wave" id="waveEl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <p class="live-sub-text" id="liveSubText">Семья на связи? Говорит директор службы доставки «Мороз Экспресс», Дед Мороз.</p>
+        </div>
 
-      <div class="player-box" role="region" aria-label="Аудиоплеер рации">
-        <div class="player-row">
-          <button class="play-btn" id="playBtn" type="button" aria-label="Включить сообщение">
-            <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <div class="player-meta">
-            <div class="player-title-row">
-              <span class="player-label">Запись эфира · Д. Мороз</span>
-              <span class="wave" id="waveEl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            </div>
-            <div class="scrubber-row">
-              <span class="time-label" id="curTime">0:00</span>
-              <input class="seek-range" id="seekRange" type="range" min="0" max="54" value="0" step="0.5" aria-label="Перемотка сообщения" />
-              <span class="time-label" id="durTime">0:54</span>
+        <div class="player-box" role="region" aria-label="Управление звуком">
+          <div class="player-row">
+            <button class="play-btn" id="playBtn" type="button" aria-label="Включить звук">
+              <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="player-meta">
+              <div class="player-title-row">
+                <span class="player-label" id="playerLabel">Эфир Д. Мороза</span>
+              </div>
+              <div class="scrubber-row">
+                <span class="time-label" id="curTime">0:00</span>
+                <input class="seek-range" id="seekRange" type="range" min="0" max="54" value="0" step="0.5" aria-label="Перемотка" />
+                <span class="time-label" id="durTime">0:54</span>
+              </div>
             </div>
           </div>
+          <div class="chapters-row" id="chaptersRow" hidden></div>
+          <p class="player-error" id="playerError" hidden></p>
         </div>
-        <p class="player-note" id="playerNote">Нажмите Play — музыка Dean Martin сама притихнет на время речи.</p>
-        <p class="player-error" id="playerError" hidden></p>
+
+        <button class="primary-btn" id="jumpTaskBtn" type="button">
+          <span>Задание и подсказки ↓</span>
+        </button>
+      </section>
+    </div>
+
+    <article class="below-fold-card" id="riddlePanel">
+      <div class="celebration-banner" id="celebrationBanner" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <span>Связь установлена! Поиск начинается.</span>
       </div>
 
-      <section class="section-block">
-        <div class="section-header-row">
-          <h2 class="section-heading">Что слышно в эфире</h2>
-          <button class="text-toggle-btn" id="textToggleBtn" type="button" aria-expanded="true" aria-controls="transcriptBody">Скрыть текст</button>
-        </div>
-        <div class="transcript-body" id="transcriptBody">
+      <h1 class="section-heading">Задание на первую посылку</h1>
+      <div class="transcript-body">
+        <p>Беда одна: стажёр-курьер спешил, запнулся о сугроб и раскидал посылки по дому и участку.</p>
+        <p>Выдвигайтесь к первому месту прямо сейчас: там, на входе, спит серьёзный пушистый хищник. Правда, очень добрый. Своих он сейчас больше узнаёт по запаху и голосу, чем глазами, так что подойдите аккуратно и проверьте…</p>
+      </div>
+
+      <h2 class="section-heading" style="font-size: 15.5px;">Подсказки (если застрянете)</h2>
+      <div class="hints-list" id="hintsContainer"></div>
+
+      <details class="full-transcript-details">
+        <summary>Показать весь текст вступления</summary>
+        <div class="transcript-body">
           <p><em>Пш-ш-ш…</em> Семья на связи? Говорит директор службы «ООО Мороз Экспресс» Д. Мороз.</p>
           <p>У нас 31 декабря полный завал, олени встали в пробке, поэтому вашу доставку мы вывезли заранее. На всякий случай проверил списки — все на месте, настроение боевое, значит можно начинать.</p>
         </div>
-      </section>
-
-      <button class="primary-btn" id="revealRiddleBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/>
-          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" stroke="none"/>
-        </svg>
-        <span>Приём! Куда двигаться дальше?</span>
-      </button>
-
-      <section class="riddle-panel" id="riddlePanel" hidden>
-        <div class="celebration-banner" id="celebrationBanner" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-            <polyline points="22 4 12 14.01 9 11.01"/>
-          </svg>
-          <span>Связь установлена! Поиск начинается.</span>
-        </div>
-
-        <h2 class="section-heading">Задание на первую посылку</h2>
-        <div class="transcript-body">
-          <p>Беда одна. Стажёр-курьер спешил, запнулся о сугроб и раскидал посылки по дому и участку.</p>
-          <p>Выдвигайтесь к первому месту прямо сейчас: там, на входе, спит серьёзный пушистый хищник. Правда, очень добрый. Своих он сейчас больше узнаёт по запаху и голосу, чем глазами, так что подойдите аккуратно и проверьте…</p>
-          <p><em>Пш-ш-ш… Связь оборвалась.</em></p>
-        </div>
-
-        <div class="section-block">
-          <h3 class="section-heading" style="font-size: 16px;">Подсказки (если застрянете)</h3>
-          <div class="hints-list" id="hintsContainer"></div>
-        </div>
-      </section>
+      </details>
     </article>
 
     <footer class="page-footer">
@@ -119,13 +115,32 @@
     </footer>
   </main>
 
+  <!-- Обязательная проверка и разблокировка звука на первом QR-коде -->
+  <dialog class="soundcheck-dialog" id="soundCheckDialog" aria-labelledby="scTitle">
+    <div class="roast-card">
+      <img class="roast-sticker" src="../../img/stickers/santa-01-radio.webp" alt="Дед Мороз проверяет связь" />
+      <h2 class="roast-title" id="scTitle">Проверка связи «Мороз-1»</h2>
+      <p class="roast-text">
+        Квест идёт с голосовой озвучкой и музыкой. Прибавьте громкость на телефоне и отключите беззвучный режим (рычажок сбоку).
+      </p>
+      <div class="soundcheck-actions">
+        <button class="soundcheck-test-btn" id="soundCheckTestBtn" type="button">
+          Проверить звук (дзынь!)
+        </button>
+        <button class="primary-btn soundcheck-start-btn" id="soundCheckStartBtn" type="button">
+          <span>Слышно! Включить эфир →</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog class="roast-dialog" id="roastDialog" aria-labelledby="roastTitle" aria-describedby="roastText">
     <div class="roast-card">
       <img class="roast-sticker" id="roastSticker" src="../../img/stickers/santa-09-skeptical.webp" alt="" />
       <h3 class="roast-title" id="roastTitle">Погодите-ка!</h3>
       <p class="roast-text" id="roastText"></p>
       <div class="roast-actions">
-        <button class="secondary-btn" id="roastCancel" type="button">Подумаю ещё</button>
+        <button class="secondary-btn" id="roastCancel" type="button">Подумаем ещё</button>
         <button class="primary-btn" id="roastConfirm" type="button">Открыть</button>
       </div>
     </div>
@@ -134,66 +149,44 @@
   <script>
     window.STATION_DATA = {
       id: "start",
+      requireSoundCheck: true,
       particles: "spark",
+      activeLabel: "В эфире Д. Мороз",
       voiceAudio: "../../audio/00-start-radio.mp3",
       subtitlesJson: "../../audio/subtitles/00-start-radio.json",
       subtitlesVtt: "../../audio/subtitles/00-start-radio.vtt",
       bgAudio: "../../audio/bg-winter-music.mp3",
       revealSfx: "../../audio/sfx-radio-static.mp3",
       hintSfx: "../../audio/sfx-radio-static.mp3",
-      riddleSticker: "../../img/stickers/santa-02-panic.webp",
-      riddleStickerAlt: "Дед Мороз схватился за голову от потери посылок",
       cues: [
         { t: 0.0, img: "../../img/stickers/santa-01-radio.webp", alt: "Дед Мороз с рацией" },
         { t: 4.5, img: "../../img/stickers/santa-07-attention.webp", alt: "Дед Мороз выходит на связь" },
         { t: 9.0, img: "../../img/stickers/reindeer-02-sunglasses-wheel.webp", alt: "Олень застрял в пробке" },
         { t: 14.5, img: "../../img/stickers/tree-01-trumpet.webp", alt: "Праздничная ёлка с трубой" },
-        { t: 21.0, img: "../../img/stickers/santa-02-panic.webp", alt: "Дед Мороз в панике из-за потерянных посылок" },
+        { t: 21.0, img: "../../img/stickers/santa-02-panic.webp", alt: "Дед Мороз в панике" },
         { t: 26.5, img: "../../img/stickers/kuzma-06-snowdrift-dizzy.webp", alt: "Стажёр Кузьма в сугробе" },
-        { t: 33.0, img: "../../img/stickers/santa-04-detective.webp", alt: "Дед Мороз с лупой ищет след" },
+        { t: 33.0, img: "../../img/stickers/santa-04-detective.webp", alt: "Дед Мороз с лупой" },
         { t: 40.5, img: "../../img/stickers/lori-02-listening-ear.webp", alt: "Добрый пёс прислушивается" },
         { t: 48.0, img: "../../img/stickers/santa-01-radio.webp", alt: "Связь обрывается" }
       ],
-      playingNote: "В эфире Д. Мороз… фоновая музыка приглушена.",
-      endedNote: "Связь оборвалась — открывайте задание и ищите первую посылку!",
       hints: [
         {
           label: "Подсказка 1",
           subtitle: "Повторный сигнал рации",
           text: "Уточняю сектор — на улицу пока не выходите, на второй этаж тоже не бегите. Ищите рядом с местом, где люди присаживаются обуться.",
-          roastTitle: "Так быстро?",
-          roastSticker: "../../img/stickers/santa-09-skeptical.webp",
-          revealSticker: "../../img/stickers/santa-07-attention.webp",
-          roasts: [
-            "Точно уверены? Вроде ещё не замёрзли, можно подумать минутку.",
-            "Эй, стажёры, связь и так еле ловит. Ещё разок оглядитесь по сторонам.",
-            "Ладно, ладно, без паники. Открываю первый намёк?"
-          ]
+          revealSticker: "../../img/stickers/santa-07-attention.webp"
         },
         {
           label: "Подсказка 2",
           subtitle: "Хриплый шёпот в эфире",
           text: "Тихонько позовите Лори, чтобы не напугать его, и посмотрите там, где он обычно отдыхает.",
-          roastTitle: "Записываю в блокнот!",
-          roastSticker: "../../img/stickers/santa-10-notepad.webp",
-          revealSticker: "../../img/stickers/kuzma-05-whisper.webp",
-          roasts: [
-            "Ого, сдаваться рано! Точно нужна вторая подсказка?",
-            "Мороз Экспресс записывает в блокнот: «чуть не сдались на ровном месте». Открываем?",
-            "Ну вы даёте, олени и то быстрее находят. Точно показать?"
-          ]
+          revealSticker: "../../img/stickers/kuzma-05-whisper.webp"
         },
         {
           label: "Точный ответ",
           subtitle: "Координаты в эфире",
           text: "Первая посылка спрятана прямо под лежанкой Лори во входной группе.",
-          roastTitle: "Последний шанс!",
-          roastSticker: "../../img/stickers/santa-11-sigh-shrug.webp",
-          revealSticker: "../../img/stickers/lori-01-sleeping-gift.webp",
-          roasts: [
-            "Ну всё, сдаёмся официально. Директор Д. Мороз грустно вздыхает и открывает координаты.",
-            "Последний шанс блеснуть дедукцией. Если нажмёте, тайна исчезнет. Точно смотрим?"
-          ]
+          revealSticker: "../../img/stickers/lori-01-sleeping-gift.webp"
         }
       ]
     };

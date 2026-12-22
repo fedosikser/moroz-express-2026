@@ -17,97 +17,89 @@
   <div class="particles-layer" id="particlesLayer" aria-hidden="true"></div>
 
   <main class="app">
-    <header class="topbar">
-      <div class="station-pill">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span>Мороз-ТВ · Прямой эфир</span>
-      </div>
-      <button class="music-btn" id="musicBtn" type="button" aria-pressed="true" aria-label="Включить или выключить фоновую музыку">
-        <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9 18V5l12-2v13"/>
-          <circle cx="6" cy="18" r="3"/>
-          <circle cx="18" cy="16" r="3"/>
-        </svg>
-        <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
-          <path d="M9 18V5l12-2v13"/>
-          <circle cx="6" cy="18" r="3"/>
-          <circle cx="18" cy="16" r="3"/>
-          <line x1="3" y1="3" x2="21" y2="21"/>
-        </svg>
-        <span id="musicLabel">Музыка</span>
-      </button>
-    </header>
+    <div class="first-screen">
+      <header class="topbar">
+        <div class="station-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Мороз-ТВ · Прямой эфир</span>
+        </div>
+        <button class="music-btn" id="musicBtn" type="button" aria-pressed="true" aria-label="Фоновая музыка">
+          <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+          <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+            <line x1="3" y1="3" x2="21" y2="21"/>
+          </svg>
+          <span id="musicLabel">Фон</span>
+        </button>
+      </header>
 
-    <section class="hero-stage">
-      <div class="mascot-wrap">
-        <img id="mascotImg" class="mascot-img" src="../../img/stickers/santa-06-tv-venik.webp" alt="Дед Мороз в роли репортёра Мороз-ТВ с веником" width="260" height="228" />
-        <img id="stampOverlay" class="stamp-overlay" src="../../img/stamp-moroz-express.svg" alt="Штамп Доставлено досрочно" />
-      </div>
-    </section>
+      <section class="hero-stage" aria-label="Сцена Мороз-ТВ">
+        <div class="mascot-wrap">
+          <img id="mascotImg" class="mascot-img" src="../../img/stickers/santa-06-tv-venik.webp" alt="Дед Мороз репортёр Мороз-ТВ" width="300" height="300" />
+          <img id="stampOverlay" class="stamp-overlay" src="../../img/stamp-moroz-express.svg" alt="Штамп Доставлено досрочно" />
+        </div>
+      </section>
 
-    <article class="dispatch-card">
-      <div class="tv-ribbon">
-        <span class="tv-tag">Срочно</span>
-        <span>Спецрепортаж из бани · Прогноз: сухо и жарко</span>
-      </div>
+      <section class="stage-card">
+        <div class="tv-ribbon">
+          <span class="tv-tag">Срочно</span>
+          <span>Спецрепортаж из бани · Сухо и жарко</span>
+        </div>
 
-      <h1 class="card-title">Потоп побеждён, посылка спасена!</h1>
-      <p class="card-lead">Предпросмотр выпуска новостей «Мороз-ТВ» с праздничной заставкой и музыкой.</p>
+        <div class="live-subtitle" id="liveSubtitle" aria-live="polite">
+          <div class="live-sub-head">
+            <span class="live-sub-speaker" id="liveSubSpeaker">Диктор «Мороз-ТВ»</span>
+            <span class="wave" id="waveEl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <p class="live-sub-text" id="liveSubText">В эфире срочная сводка «Мороз-ТВ»! Потоп окончательно побеждён, а самая большая посылка спасена!</p>
+        </div>
 
-      <div class="player-box" role="region" aria-label="Заставка Мороз-ТВ">
-        <div class="player-row">
-          <button class="play-btn" id="playBtn" type="button" aria-label="Включить заставку выпуска">
-            <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <div class="player-meta">
-            <div class="player-title-row">
-              <span class="player-label">Заставка «Мороз-ТВ»</span>
-              <span class="wave" id="waveEl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            </div>
-            <div class="scrubber-row">
-              <span class="time-label" id="curTime">0:00</span>
-              <input class="seek-range" id="seekRange" type="range" min="0" max="2" value="0" step="0.5" disabled aria-label="Короткая заставка предпросмотра" />
-              <span class="time-label" id="durTime">0:02</span>
+        <div class="player-box" role="region" aria-label="Заставка Мороз-ТВ">
+          <div class="player-row">
+            <button class="play-btn" id="playBtn" type="button" aria-label="Включить заставку">
+              <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="player-meta">
+              <div class="player-title-row">
+                <span class="player-label" id="playerLabel">Заставка «Мороз-ТВ»</span>
+              </div>
+              <div class="scrubber-row">
+                <span class="time-label" id="curTime">0:00</span>
+                <input class="seek-range" id="seekRange" type="range" min="0" max="2" value="0" step="0.5" disabled aria-label="Заставка" />
+                <span class="time-label" id="durTime">0:02</span>
+              </div>
             </div>
           </div>
         </div>
-        <p class="player-note" id="playerNote">Нажмите Play — прозвучит заставка новостей и праздничная Brenda Lee.</p>
+
+        <button class="primary-btn" id="jumpTaskBtn" type="button">
+          <span>Мы нашли посылку! ↓</span>
+        </button>
+      </section>
+    </div>
+
+    <article class="below-fold-card" id="riddlePanel">
+      <div class="celebration-banner" id="celebrationBanner" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <span>Самая большая посылка спасена!</span>
       </div>
 
-      <section class="section-block">
-        <div class="section-header-row">
-          <h2 class="section-heading">Сводка с места событий</h2>
-          <button class="text-toggle-btn" id="textToggleBtn" type="button" aria-expanded="true" aria-controls="transcriptBody">Скрыть текст</button>
-        </div>
-        <div class="transcript-body" id="transcriptBody">
-          <p>В эфире срочная сводка «Мороз-ТВ»! Наши корреспонденты передают из бани: потоп окончательно побеждён, а самая большая посылка спасена!</p>
-          <p>Ещё раз обнимаем Катю и Сашу — пусть этот большой чайный набор собирает всю семью за столом так же тепло, как прошлогодний. Пора звать всех греться и заваривать чай.</p>
-        </div>
-      </section>
-
-      <button class="primary-btn" id="revealRiddleBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/>
-          <rect x="2" y="7" width="20" height="5" rx="1"/>
-          <line x1="12" y1="22" x2="12" y2="7"/>
-        </svg>
-        <span>Мы нашли посылку!</span>
-      </button>
-
-      <section class="riddle-panel" id="riddlePanel" hidden>
-        <div class="celebration-banner" id="celebrationBanner" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-            <polyline points="22 4 12 14.01 9 11.01"/>
-          </svg>
-          <span>Все коробки из предпросмотра найдены — ставим чайник!</span>
-        </div>
-        <div class="transcript-body">
-          <p>Служба «ООО Мороз Экспресс» благодарит всю семью за весёлый забег по дому и участку. Собирайтесь за общим столом, чтобы открыть все посылки и согреться!</p>
-        </div>
-      </section>
+      <h1 class="section-heading">Сводка с места событий</h1>
+      <div class="transcript-body">
+        <p>Ещё раз обнимаем Катю и Сашу — пусть этот большой чайный набор собирает всю семью за столом так же тепло, как прошлогодний. Пора звать всех греться и заваривать чай.</p>
+        <p>Служба «ООО Мороз Экспресс» благодарит всю семью за весёлый забег по дому и участку. Собирайтесь за общим столом, чтобы открыть все посылки и согреться!</p>
+      </div>
     </article>
 
     <footer class="page-footer">
@@ -122,9 +114,7 @@
       previewAudioJingleOnly: "../../audio/sfx-news-jingle.mp3",
       bgAudio: "../../audio/bg-point5-party.mp3",
       revealSfx: "../../audio/sfx-found-chime.mp3",
-      stampOnReveal: true,
-      riddleSticker: "../../img/stickers/santa-08-laugh.webp",
-      riddleStickerAlt: "Весёлый Дед Мороз поздравляет семью"
+      stampOnReveal: true
     };
   </script>
   <script src="../../js/quest.js"></script>
