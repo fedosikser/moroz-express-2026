@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" role="img" aria-label="Штамп ООО Мороз Экспресс — Доставлено досрочно — Декабрь 2026 — Д. Мороз">
+  <defs>
+    <!-- Лёгкая фактура потёртой штемпельной краски -->
+    <filter id="stamp-distress" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix type="matrix"
+        values="0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 -1.35 1.18" in="noise" result="mask"/>
+      <feComposite in="SourceGraphic" in2="mask" operator="in"/>
+    </filter>
+
+    <!-- Верхняя и нижняя дуги для текста -->
+    <path id="top-arc" d="M 48,120 A 72,72 0 1,1 192,120" fill="none"/>
+    <path id="bottom-arc" d="M 42,120 A 78,78 0 0,0 198,120" fill="none"/>
+  </defs>
+
+  <g filter="url(#stamp-distress)" transform="rotate(-7 180 120)" color="#C9382D" fill="currentColor" stroke="currentColor">
+    <!-- Волнистые линии почтового гашения справа -->
+    <g fill="none" stroke-width="3.2" stroke-linecap="round">
+      <path d="M 218,86 Q 238,74 258,86 T 298,86 T 338,86"/>
+      <path d="M 226,108 Q 246,96 266,108 T 306,108 T 346,108"/>
+      <path d="M 226,132 Q 246,120 266,132 T 306,132 T 346,132"/>
+      <path d="M 218,154 Q 238,142 258,154 T 298,154 T 338,154"/>
+    </g>
+
+    <!-- Внешнее и внутреннее кольца печати -->
+    <circle cx="120" cy="120" r="96" fill="none" stroke-width="5"/>
+    <circle cx="120" cy="120" r="88" fill="none" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <circle cx="120" cy="120" r="57" fill="none" stroke-width="2.4"/>
+
+    <!-- Боковые звёздочки -->
+    <g stroke="none">
+      <polygon points="40,113 42.2,118 47.6,118.4 43.4,121.8 44.7,127 40,124.2 35.3,127 36.6,121.8 32.4,118.4 37.8,118"/>
+      <polygon points="200,113 202.2,118 207.6,118.4 203.4,121.8 204.7,127 200,124.2 195.3,127 196.6,121.8 192.4,118.4 197.8,118"/>
+    </g>
+
+    <!-- Надпись по верхней дуге -->
+    <text stroke="none" font-family="'PT Sans', 'Arial Narrow', Arial, sans-serif" font-size="14.5" font-weight="800" letter-spacing="1.2">
+      <textPath href="#top-arc" startOffset="50%" text-anchor="middle">ООО «МОРОЗ ЭКСПРЕСС»</textPath>
+    </text>
+
+    <!-- Надпись по нижней дуге -->
+    <text stroke="none" font-family="'PT Sans', 'Arial Narrow', Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="0.9">
+      <textPath href="#bottom-arc" startOffset="50%" text-anchor="middle">ДОСТАВЛЕНО ДОСРОЧНО</textPath>
+    </text>
+
+    <!-- Центральный блок: дата и подпись -->
+    <g stroke="none" text-anchor="middle" font-family="'PT Serif', Georgia, serif">
+      <text x="120" y="99" font-size="10.5" font-weight="700" letter-spacing="1.5">★ 2026 ★</text>
+      <line x1="78" y1="106" x2="162" y2="106" stroke="currentColor" stroke-width="1.6"/>
+      <text x="120" y="123" font-size="13.5" font-weight="800" letter-spacing="0.6">ДЕКАБРЬ</text>
+      <line x1="78" y1="130" x2="162" y2="130" stroke="currentColor" stroke-width="1.6"/>
+      <text x="120" y="147" font-size="11" font-style="italic" font-weight="700">Д. Мороз</text>
+    </g>
+  </g>
+</svg>
