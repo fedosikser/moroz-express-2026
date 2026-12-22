@@ -89,6 +89,15 @@
     voiceAudio.preload = "metadata";
     voiceAudio.setAttribute("playsinline", "");
     voiceAudio.volume = VOICE_VOL;
+    if (data.subtitlesVtt) {
+      const track = document.createElement("track");
+      track.kind = "subtitles";
+      track.label = "Русский";
+      track.srclang = "ru";
+      track.src = data.subtitlesVtt;
+      track.default = true;
+      voiceAudio.appendChild(track);
+    }
   }
 
   const bonusAudio =
@@ -247,8 +256,16 @@
   const curTimeEl = document.getElementById("curTime");
   const durTimeEl = document.getElementById("durTime");
   const waveEl = document.getElementById("waveEl");
+  const playerBox = document.querySelector(".player-box");
   const playerNote = document.getElementById("playerNote");
   const playerError = document.getElementById("playerError");
+
+  let chaptersRow = null;
+  let liveSubEl = null;
+  let liveSubSpeaker = null;
+  let liveSubText = null;
+  let subtitlesData = null;
+  let bonusSubtitlesData = null;
 
   const bonusBtn = document.getElementById("bonusLoriBtn");
   const bonusTranscript = document.getElementById("bonusLoriTranscript");
@@ -301,8 +318,79 @@
 
   // Маскот: пружинный скачок
   let currentMascotSrc = mascotImg ? mascotImg.getAttribute("src") : "";
-  function setMascot(src, alt) {
+  // Карта соответствия 13 mood-тегов и стикеров T1 (с учётом говорящего)
+  const MOOD_DEFAULT = {
+    radio: "../../img/stickers/santa-01-radio.webp",
+    panic: "../../img/stickers/santa-02-panic.webp",
+    warm: "../../img/stickers/santa-08-laugh.webp",
+    surprise: "../../img/stickers/santa-07-attention.webp",
+    thinking: "../../img/stickers/santa-05-phone-think.webp",
+    wink: "../../img/stickers/santa-03-spatula-wink.webp",
+    excited: "../../img/stickers/tree-01-trumpet.webp",
+    laugh: "../../img/stickers/santa-08-laugh.webp",
+    proud: "../../img/stickers/santa-04-detective.webp",
+    celebrate: "../../img/stickers/santa-08-laugh.webp",
+    serious: "../../img/stickers/santa-04-detective.webp",
+    sleepy: "../../img/stickers/lori-01-sleeping-gift.webp",
+    news: "../../img/stickers/santa-06-tv-venik.webp",
+  };
+
+  const MOOD_BY_SPEAKER = {
+    "Эльф-диспетчер": {
+      excited: "../../img/stickers/dispatcher-03-shout-headset.webp",
+      serious: "../../img/stickers/dispatcher-01-strict.webp",
+      panic: "../../img/stickers/dispatcher-02-facepalm.webp",
+    },
+    "Стажёр Кузьма": {
+      laugh: "../../img/stickers/kuzma-02-guilty-grin.webp",
+      proud: "../../img/stickers/kuzma-03-thumbs-up.webp",
+      celebrate: "../../img/stickers/kuzma-03-thumbs-up.webp",
+      panic: "../../img/stickers/kuzma-01-running-boxes.webp",
+      wink: "../../img/stickers/kuzma-02-guilty-grin.webp",
+      thinking: "../../img/stickers/kuzma-04-tangled-ribbon.webp",
+    },
+    "Лори": {
+      sleepy: "../../img/stickers/lori-01-sleeping-gift.webp",
+      warm: "../../img/stickers/lori-03-sniffing.webp",
+      serious: "../../img/stickers/lori-06-proud-guard.webp",
+      wink: "../../img/stickers/lori-02-listening-ear.webp",
+      celebrate: "../../img/stickers/lori-04-wagging-happy.webp",
+    },
+    "Терминал": {
+      serious: "../../img/stickers/terminal-01-boot.webp",
+      thinking: "../../img/stickers/terminal-02-thinking.webp",
+      celebrate: "../../img/stickers/terminal-06-success.webp",
+      panic: "../../img/stickers/terminal-03-glitch.webp",
+      surprise: "../../img/stickers/terminal-04-detective.webp",
+    },
+    "Бортовой компьютер": {
+      serious: "../../img/stickers/charger-06-charged.webp",
+      proud: "../../img/stickers/charger-01-flex.webp",
+      celebrate: "../../img/stickers/charger-06-charged.webp",
+      panic: "../../img/stickers/charger-04-warning.webp",
+      thinking: "../../img/stickers/santa-05-phone-think.webp",
+    },
+    "Автоответчик": {
+      celebrate: "../../img/stickers/oil-spray-06-complete.webp",
+      wink: "../../img/stickers/oil-spray-04-wink.webp",
+      warm: "../../img/stickers/oil-spray-01-salute.webp",
+      excited: "../../img/stickers/gift-box-02-sneak.webp",
+    },
+  };
+
+  function resolveMoodSticker(speaker, mood) {
+    if (speaker && MOOD_BY_SPEAKER[speaker] && MOOD_BY_SPEAKER[speaker][mood]) {
+      return MOOD_BY_SPEAKER[speaker][mood];
+    }
+    if (data.speakerOverrides && data.speakerOverrides[mood]) {
+      return data.speakerOverrides[mood];
+    }
+    return MOOD_DEFAULT[mood] || null;
+  }
+
+  function setMascot(src, alt, mood) {
     if (!mascotImg || !src) return;
+    if (mood) mascotImg.dataset.mood = mood;
     if (currentMascotSrc !== src) {
       currentMascotSrc = src;
       mascotImg.src = src;
@@ -393,6 +481,152 @@
     setVoiceUi(false);
   }
 
+  // Инициализация живых субтитров и глав (Вступление / Сразу к заданию)
+  function ensureSubtitleUi() {
+    if (!playerBox || liveSubEl) return;
+    liveSubEl = document.createElement("div");
+    liveSubEl.className = "live-subtitle";
+    liveSubEl.setAttribute("aria-live", "polite");
+    liveSubSpeaker = document.createElement("span");
+    liveSubSpeaker.className = "live-sub-speaker";
+    liveSubSpeaker.textContent = "Субтитры готовы";
+    liveSubText = document.createElement("p");
+    liveSubText.className = "live-sub-text";
+    liveSubText.textContent = "Включите запись — здесь будут подсвечиваться реплики.";
+    liveSubEl.appendChild(liveSubSpeaker);
+    liveSubEl.appendChild(liveSubText);
+    if (playerNote) {
+      playerBox.insertBefore(liveSubEl, playerNote);
+    } else {
+      playerBox.appendChild(liveSubEl);
+    }
+  }
+
+  function renderChapters(chapters) {
+    if (!playerBox || !Array.isArray(chapters) || chapters.length === 0) return;
+    if (!chaptersRow) {
+      chaptersRow = document.createElement("div");
+      chaptersRow.className = "chapters-row";
+      const insertRef = liveSubEl || playerNote;
+      if (insertRef) {
+        playerBox.insertBefore(chaptersRow, insertRef);
+      } else {
+        playerBox.appendChild(chaptersRow);
+      }
+    }
+    chaptersRow.innerHTML = "";
+    chapters.forEach(function (ch) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chapter-btn";
+      b.dataset.chapterId = ch.id;
+      b.textContent = ch.id === "task" ? "Сразу к заданию" : ch.label;
+      b.addEventListener("click", function () {
+        if (!voiceAudio) return;
+        ensureAudioContext();
+        startBgIfAllowed();
+        stopBonus();
+        try {
+          voiceAudio.currentTime = ch.start;
+        } catch (_) {}
+        if (!voiceDuckActive) {
+          voiceDuckActive = true;
+          duckPush();
+        }
+        voiceAudio.play().then(function () {
+          setVoiceUi(true);
+        }).catch(function () {});
+        if (ch.id === "task" && riddlePanel && riddlePanel.hidden) {
+          openRiddle(true);
+        }
+      });
+      chaptersRow.appendChild(b);
+    });
+  }
+
+  function updateSubtitleAndMood(subData, currentTime) {
+    if (!subData || !Array.isArray(subData.cues)) return;
+    let active = null;
+    for (let i = 0; i < subData.cues.length; i++) {
+      const c = subData.cues[i];
+      if (currentTime >= c.start && currentTime < c.end) {
+        active = c;
+        break;
+      }
+    }
+    if (liveSubEl && liveSubSpeaker && liveSubText) {
+      if (active) {
+        liveSubEl.classList.add("is-active");
+        liveSubSpeaker.textContent = active.speaker || "Эфир";
+        liveSubText.textContent = active.text;
+      } else {
+        liveSubEl.classList.remove("is-active");
+      }
+    }
+    if (chaptersRow && Array.isArray(subData.chapters)) {
+      let curCh = subData.chapters[0] ? subData.chapters[0].id : null;
+      for (let i = 0; i < subData.chapters.length; i++) {
+        if (currentTime >= subData.chapters[i].start - 0.1) {
+          curCh = subData.chapters[i].id;
+        }
+      }
+      Array.from(chaptersRow.children).forEach(function (btn) {
+        btn.classList.toggle("is-active", btn.dataset.chapterId === curCh);
+      });
+    }
+    if (active && active.mood) {
+      const img = resolveMoodSticker(active.speaker, active.mood);
+      if (img) {
+        setMascot(img, active.speaker || "", active.mood);
+      }
+      if (active.speaker === "Эльф-диспетчер" || active.speaker === "Стажёр Кузьма") {
+        const spId = active.speaker === "Эльф-диспетчер" ? "dispatcher" : "kuzma";
+        speakerBtns.forEach(function (btn) {
+          btn.classList.toggle("is-active", btn.dataset.speaker === spId);
+        });
+      }
+    }
+  }
+
+  function preloadSubtitlesAndMoods(subData) {
+    if (!subData || !Array.isArray(subData.cues)) return;
+    subData.cues.forEach(function (c) {
+      const img = resolveMoodSticker(c.speaker, c.mood);
+      if (img) {
+        const im = new Image();
+        im.src = img;
+      }
+    });
+  }
+
+  if (data.subtitlesJson && voiceAudio) {
+    ensureSubtitleUi();
+    fetch(data.subtitlesJson)
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (json) {
+        if (!json) return;
+        subtitlesData = json;
+        renderChapters(json.chapters);
+        preloadSubtitlesAndMoods(json);
+      })
+      .catch(function () {});
+  }
+
+  if (data.bonus && data.bonus.subtitlesJson) {
+    fetch(data.bonus.subtitlesJson)
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (json) {
+        if (!json) return;
+        bonusSubtitlesData = json;
+        preloadSubtitlesAndMoods(json);
+      })
+      .catch(function () {});
+  }
+
   // Предзагрузка стикеров из таймлайна, чтобы смена кадра была мгновенной
   const timelineCues = Array.isArray(data.cues)
     ? data.cues
@@ -436,8 +670,10 @@
         durTimeEl.textContent = fmtTime(voiceAudio.duration);
       }
 
-      // Переключение стикера по таймлайну озвучки ({ t, img } или speakerCues)
-      if (timelineCues && timelineCues.length > 0) {
+      // Синхронные субтитры и переключение маскота по mood (или по таймлайну)
+      if (subtitlesData && (!bonusAudio || bonusAudio.paused)) {
+        updateSubtitleAndMood(subtitlesData, voiceAudio.currentTime);
+      } else if (timelineCues && timelineCues.length > 0) {
         const t = voiceAudio.currentTime;
         let activeCue = timelineCues[0];
         for (let i = 0; i < timelineCues.length; i++) {
@@ -574,6 +810,10 @@
     if (Array.isArray(data.bonus.cues) && data.bonus.cues.length > 0) {
       bonusAudio.addEventListener("timeupdate", function () {
         if (bonusAudio.paused) return;
+        if (bonusSubtitlesData) {
+          updateSubtitleAndMood(bonusSubtitlesData, bonusAudio.currentTime);
+          return;
+        }
         const t = bonusAudio.currentTime;
         let activeCue = data.bonus.cues[0];
         for (let i = 0; i < data.bonus.cues.length; i++) {
@@ -757,7 +997,67 @@
   const CHECK_ICON =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
 
+  // Многоступенчатые юмористические переспросы (docs/SUBTITLES_AND_MOODS.md)
+  const HINT_CONFIRM_STEPS = [
+    [
+      {
+        title: "Точно уверены?",
+        sticker: "../../img/stickers/santa-09-skeptical.webp",
+        text: "Точно уверены? Вроде ещё не замёрзли, можно подумать минутку.",
+        cancel: "Подумаем ещё",
+        confirm: "Всё равно хочу",
+      },
+      {
+        title: "Последний намёк!",
+        sticker: "../../img/stickers/dispatcher-04-suspicious.webp",
+        text: "Эй, стажёры, связь и так еле ловит. Ещё разок оглядитесь по сторонам… Ладно, открываю первый намёк?",
+        cancel: "Не надо, сам!",
+        confirm: "Да, открывай",
+      },
+    ],
+    [
+      {
+        title: "Сдаваться рано!",
+        sticker: "../../img/stickers/reindeer-03-side-eye.webp",
+        text: "Ого, сдаваться рано! Точно нужна вторая подсказка?",
+        cancel: "Держимся",
+        confirm: "Нужна!",
+      },
+      {
+        title: "Записываю в блокнот!",
+        sticker: "../../img/stickers/santa-10-notepad.webp",
+        text: "Мороз Экспресс записывает в блокнот: «чуть не сдались на ровном месте». Ну вы даёте, олени и то быстрее находят. Точно показать?",
+        cancel: "Упс, сами найдём",
+        confirm: "Показывай",
+      },
+    ],
+    [
+      {
+        title: "Тайна исчезнет!",
+        sticker: "../../img/stickers/santa-07-attention.webp",
+        text: "Последний шанс блеснуть дедукцией. Если нажмёте, тайна исчезнет. Точно смотрим?",
+        cancel: "Не жму!",
+        confirm: "Смотрим",
+      },
+      {
+        title: "Официально сдаёмся?",
+        sticker: "../../img/stickers/santa-11-sigh-shrug.webp",
+        text: "Ну всё, сдаёмся официально. Директор Дед Мороз грустно вздыхает… Вы точно уверены?",
+        cancel: "Передумали",
+        confirm: "Точно-точно",
+      },
+      {
+        title: "Печатаю координаты…",
+        sticker: "../../img/stickers/santa-10-notepad.webp",
+        text: "Печатаю координаты… Последнее слово семьи?",
+        cancel: "Стоп, ищем!",
+        confirm: "Открыть координаты",
+      },
+    ],
+  ];
+
   let pendingHintIdx = null;
+  let pendingStepIdx = 0;
 
   function renderHints() {
     if (!hintsContainer || !Array.isArray(data.hints) || data.hints.length === 0) {
@@ -810,23 +1110,39 @@
     });
   }
 
-  function openRoastDialog(idx, hint) {
-    pendingHintIdx = idx;
-    const pool = hint.roasts || ["Точно открываем подсказку?"];
-    const line = pool[Math.floor(Math.random() * pool.length)];
+  function getHintSteps(idx, hint) {
+    if (Array.isArray(hint.confirmSteps) && hint.confirmSteps.length > 0) {
+      return hint.confirmSteps;
+    }
+    return HINT_CONFIRM_STEPS[idx] || HINT_CONFIRM_STEPS[0];
+  }
+
+  function renderRoastStep() {
+    if (pendingHintIdx === null) return;
+    const hint = data.hints[pendingHintIdx];
+    const steps = getHintSteps(pendingHintIdx, hint);
+    const step = steps[pendingStepIdx] || steps[0];
     if (roastSticker) {
-      roastSticker.src = hint.roastSticker || ROAST_ICONS[idx] || ROAST_ICONS[0];
+      roastSticker.src = step.sticker || ROAST_ICONS[pendingHintIdx] || ROAST_ICONS[0];
       roastSticker.alt = "Персонаж подшучивает над запросом подсказки";
     }
     if (roastTitle) {
-      roastTitle.textContent = hint.roastTitle || "Погодите-ка!";
+      roastTitle.textContent = step.title + " (" + (pendingStepIdx + 1) + "/" + steps.length + ")";
     }
     if (roastText) {
-      roastText.textContent = line;
+      roastText.textContent = step.text;
     }
+    if (roastCancel) roastCancel.textContent = step.cancel || "Подумаем ещё";
+    if (roastConfirm) roastConfirm.textContent = step.confirm || "Открыть";
+  }
+
+  function openRoastDialog(idx, hint) {
+    pendingHintIdx = idx;
+    pendingStepIdx = 0;
+    renderRoastStep();
     if (roastDialog && typeof roastDialog.showModal === "function") {
-      roastDialog.showModal();
-    } else if (window.confirm(line)) {
+      if (!roastDialog.open) roastDialog.showModal();
+    } else if (window.confirm(getHintSteps(idx, hint)[0].text)) {
       confirmHintOpen();
     }
   }
@@ -834,7 +1150,14 @@
   function confirmHintOpen() {
     if (pendingHintIdx === null) return;
     const idx = pendingHintIdx;
+    const steps = getHintSteps(idx, data.hints[idx]);
+    if (pendingStepIdx < steps.length - 1) {
+      pendingStepIdx += 1;
+      renderRoastStep();
+      return;
+    }
     pendingHintIdx = null;
+    pendingStepIdx = 0;
     if (state.hintsOpened.indexOf(idx) === -1) {
       state.hintsOpened.push(idx);
       saveState();
@@ -850,6 +1173,7 @@
   if (roastCancel && roastDialog) {
     roastCancel.addEventListener("click", function () {
       pendingHintIdx = null;
+      pendingStepIdx = 0;
       roastDialog.close();
     });
   }
