@@ -176,10 +176,10 @@ body {
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(16, 12, 12, 0.42) 0%,
-    rgba(16, 12, 12, 0.08) 32%,
-    rgba(16, 12, 12, 0.35) 68%,
-    rgba(14, 10, 10, 0.72) 100%
+    rgba(16, 12, 12, 0.45) 0%,
+    rgba(16, 12, 12, 0.12) 28%,
+    rgba(16, 12, 12, 0.34) 68%,
+    rgba(12, 9, 9, 0.82) 100%
   );
   pointer-events: none;
   z-index: 1;
@@ -370,7 +370,7 @@ body {
   object-fit: contain;
   object-position: center bottom;
   transform-origin: center bottom;
-  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.42));
+  filter: drop-shadow(0 14px 22px rgba(10, 7, 6, 0.56));
   transition: opacity 0.15s ease;
 }
 

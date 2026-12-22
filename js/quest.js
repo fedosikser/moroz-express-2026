@@ -393,6 +393,32 @@
     setVoiceUi(false);
   }
 
+  // Предзагрузка стикеров из таймлайна, чтобы смена кадра была мгновенной
+  const timelineCues = Array.isArray(data.cues)
+    ? data.cues
+    : Array.isArray(data.speakerCues)
+      ? data.speakerCues
+      : null;
+
+  (function preloadCueStickers() {
+    const urls = new Set();
+    if (timelineCues) {
+      timelineCues.forEach(function (c) {
+        if (c.img || c.sticker) urls.add(c.img || c.sticker);
+      });
+    }
+    if (data.bonus && Array.isArray(data.bonus.cues)) {
+      data.bonus.cues.forEach(function (c) {
+        if (c.img) urls.add(c.img);
+      });
+    }
+    if (data.riddleSticker) urls.add(data.riddleSticker);
+    urls.forEach(function (u) {
+      const im = new Image();
+      im.src = u;
+    });
+  })();
+
   // Основной плеер
   if (playBtn && voiceAudio) {
     voiceAudio.addEventListener("loadedmetadata", function () {
@@ -410,18 +436,21 @@
         durTimeEl.textContent = fmtTime(voiceAudio.duration);
       }
 
-      // Автопереключение стикера на Точке 1 по таймкоду реплик
-      if (data.speakerCues && Array.isArray(data.speakerCues)) {
+      // Переключение стикера по таймлайну озвучки ({ t, img } или speakerCues)
+      if (timelineCues && timelineCues.length > 0) {
         const t = voiceAudio.currentTime;
-        let activeCue = data.speakerCues[0];
-        for (let i = 0; i < data.speakerCues.length; i++) {
-          if (t >= data.speakerCues[i].at) activeCue = data.speakerCues[i];
+        let activeCue = timelineCues[0];
+        for (let i = 0; i < timelineCues.length; i++) {
+          const cueTime = timelineCues[i].t != null ? timelineCues[i].t : timelineCues[i].at;
+          if (t >= cueTime) activeCue = timelineCues[i];
         }
         if (activeCue && (!bonusAudio || bonusAudio.paused)) {
-          setMascot(activeCue.sticker, activeCue.alt);
-          speakerBtns.forEach(function (btn) {
-            btn.classList.toggle("is-active", btn.dataset.speaker === activeCue.id);
-          });
+          setMascot(activeCue.img || activeCue.sticker, activeCue.alt || "");
+          if (activeCue.id) {
+            speakerBtns.forEach(function (btn) {
+              btn.classList.toggle("is-active", btn.dataset.speaker === activeCue.id);
+            });
+          }
         }
       }
     });
@@ -542,6 +571,18 @@
 
   // Бонус «Мысли Лори» на Точке 1
   if (bonusBtn && bonusAudio && data.bonus) {
+    if (Array.isArray(data.bonus.cues) && data.bonus.cues.length > 0) {
+      bonusAudio.addEventListener("timeupdate", function () {
+        if (bonusAudio.paused) return;
+        const t = bonusAudio.currentTime;
+        let activeCue = data.bonus.cues[0];
+        for (let i = 0; i < data.bonus.cues.length; i++) {
+          if (t >= data.bonus.cues[i].t) activeCue = data.bonus.cues[i];
+        }
+        if (activeCue) setMascot(activeCue.img, activeCue.alt || "Лори");
+      });
+    }
+
     bonusAudio.addEventListener("ended", function () {
       stopBonus();
       if (data.bonus.endSticker) {

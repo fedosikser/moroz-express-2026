@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../../css/styles.css" />
 </head>
 <body class="theme-call">
-  <div class="scene-bg" style="background-image: url('../../img/bg/bg-outdoor-winter.svg');" aria-hidden="true"></div>
+  <div class="scene-bg" style="background-image: url('../../img/bg/scene-01-entry.webp');" aria-hidden="true"></div>
   <div class="scene-vignette" aria-hidden="true"></div>
   <div class="particles-layer" id="particlesLayer" aria-hidden="true"></div>
 
@@ -182,18 +182,29 @@
       stampOnReveal: true,
       playingNote: "Связь с эльфами установлена — фон приглушён.",
       endedNote: "Звонок оборвался. Загляните к Лори или жмите кнопку ниже!",
-      speakerCues: [
-        { at: 0, id: "dispatcher", sticker: "../../img/stickers/dispatcher-01-strict.webp", alt: "Эльф-диспетчер" },
-        { at: 6.3, id: "kuzma", sticker: "../../img/stickers/kuzma-02-guilty-grin.webp", alt: "Стажёр Кузьма" },
-        { at: 24.2, id: "dispatcher", sticker: "../../img/stickers/dispatcher-03-shout-headset.webp", alt: "Эльф-диспетчер в наушниках" },
-        { at: 26.7, id: "kuzma", sticker: "../../img/stickers/kuzma-01-running-boxes.webp", alt: "Кузьма бежит с коробками" }
+      cues: [
+        { t: 0.0, id: "dispatcher", img: "../../img/stickers/dispatcher-01-strict.webp", alt: "Эльф-диспетчер" },
+        { t: 6.3, id: "kuzma", img: "../../img/stickers/kuzma-03-thumbs-up.webp", alt: "Стажёр Кузьма передаёт привет" },
+        { t: 12.0, id: "kuzma", img: "../../img/stickers/kuzma-02-guilty-grin.webp", alt: "Кузьма улыбается" },
+        { t: 18.0, id: "kuzma", img: "../../img/stickers/kuzma-03-thumbs-up.webp", alt: "Кузьма желает удачи" },
+        { t: 24.2, id: "dispatcher", img: "../../img/stickers/dispatcher-03-shout-headset.webp", alt: "Эльф-диспетчер в наушниках" },
+        { t: 26.7, id: "kuzma", img: "../../img/stickers/kuzma-02-guilty-grin.webp", alt: "Кузьма оправдывается" },
+        { t: 32.5, id: "kuzma", img: "../../img/stickers/kuzma-01-running-boxes.webp", alt: "Кузьма бежит с коробками" },
+        { t: 39.0, id: "kuzma", img: "../../img/stickers/kuzma-04-tangled-ribbon.webp", alt: "Кузьма запутался в ленте" },
+        { t: 45.0, id: "dispatcher", img: "../../img/stickers/dispatcher-02-facepalm.webp", alt: "Диспетчер в шоке" }
       ],
       bonus: {
         audio: "../../audio/01-lori-thoughts.mp3",
         sticker: "../../img/stickers/lori-02-listening-ear.webp",
         stickerAlt: "Лори внимательно слушает",
         endSticker: "../../img/stickers/lori-04-wagging-happy.webp",
-        endAlt: "Довольный Лори"
+        endAlt: "Довольный Лори",
+        cues: [
+          { t: 0.0, img: "../../img/stickers/lori-02-listening-ear.webp", alt: "Лори прислушивается" },
+          { t: 4.0, img: "../../img/stickers/lori-03-sniffing.webp", alt: "Лори узнаёт своих по запаху" },
+          { t: 8.5, img: "../../img/stickers/lori-06-proud-guard.webp", alt: "Лори гордо охраняет" },
+          { t: 13.0, img: "../../img/stickers/lori-04-wagging-happy.webp", alt: "Довольный Лори виляет хвостом" }
+        ]
       },
       hints: [
         {

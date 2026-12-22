@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../../css/styles.css" />
 </head>
 <body class="theme-terminal">
-  <div class="scene-bg" style="background-image: url('../../img/bg/bg-03-shed.svg');" aria-hidden="true"></div>
+  <div class="scene-bg" style="background-image: url('../../img/bg/scene-03-shed.webp');" aria-hidden="true"></div>
   <div class="scene-vignette" aria-hidden="true"></div>
   <div class="particles-layer" id="particlesLayer" aria-hidden="true"></div>
 
@@ -139,6 +139,15 @@
       revealSfx: "../../audio/sfx-found-chime.mp3",
       hintSfx: "../../audio/sfx-terminal-beep.mp3",
       stampOnReveal: true,
+      cues: [
+        { t: 0.0, img: "../../img/stickers/santa-04-detective.webp", alt: "Дед Мороз с лупой" },
+        { t: 4.0, img: "../../img/stickers/birch-jar-03-proud.webp", alt: "Банка берёзового сока в целости" },
+        { t: 9.5, img: "../../img/stickers/terminal-01-boot.webp", alt: "Терминал загружает сообщение" },
+        { t: 16.0, img: "../../img/stickers/terminal-02-thinking.webp", alt: "Терминал читает лог" },
+        { t: 23.0, img: "../../img/stickers/terminal-06-success.webp", alt: "Код запускается с первого раза" },
+        { t: 30.0, img: "../../img/stickers/terminal-03-glitch.webp", alt: "Повреждённая цепочка координат" },
+        { t: 37.5, img: "../../img/stickers/terminal-04-detective.webp", alt: "Терминал ищет следующий сектор" }
+      ],
       playingNote: "Терминал озвучивает запись… фон приглушён.",
       endedNote: "Лог дочитан. Загружайте следующий сектор!",
       terminalRiddleText:
