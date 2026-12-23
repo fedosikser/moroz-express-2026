@@ -1113,9 +1113,17 @@ body.subtitles-off .live-subtitle {
 }
 
 /* Подсказки */
+.search-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+  scroll-margin-block: 12px;
+}
+
 .hints-list {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 8px;
 }
 
@@ -1134,13 +1142,9 @@ body.subtitles-off .live-subtitle {
 }
 
 .hint-trigger--opened {
-  width: auto;
-  min-height: 44px;
-  padding: 6px 12px;
-  border-width: 1px;
   background: var(--surface-alt);
+  border-color: var(--surface-muted);
   color: var(--surface-ink);
-  font-size: 13px;
 }
 
 .task-details {

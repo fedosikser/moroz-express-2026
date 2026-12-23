@@ -308,8 +308,12 @@
   const hintVoiceReplay = document.getElementById("hintVoiceReplay");
   const hintVoiceClose = document.getElementById("hintVoiceClose");
   const hintConfirmBtn = document.getElementById("hintConfirmBtn");
-  if (riddlePanel && Array.isArray(data.hints) && data.hints.length) {
+  const searchInStageCard = Boolean(riddlePanel && hintVoiceDialog && jumpTaskBtn);
+  if (searchInStageCard) {
+    riddlePanel.classList.replace("below-fold-card", "search-panel");
+    jumpTaskBtn.insertAdjacentElement("afterend", riddlePanel);
     riddlePanel.hidden = !state.riddleVisited;
+    jumpTaskBtn.hidden = state.riddleVisited;
   }
   let taskDetails = null;
 
@@ -339,7 +343,7 @@
       hintsHeading.remove();
       if (jumpTaskBtn) {
         const label = jumpTaskBtn.querySelector("span");
-        if (label) label.textContent = data.id === "start" ? "Начать поиск ↓" : "Мы нашли посылку! ↓";
+        if (label) label.textContent = data.id === "start" ? "Начать поиск" : "Мы нашли посылку!";
       }
     }
   }
@@ -1130,7 +1134,6 @@
   }
 
   function markFoundAndScroll(playCelebration) {
-    if (riddlePanel) riddlePanel.hidden = false;
     if (celebrationBanner && !hintVoiceDialog) celebrationBanner.hidden = false;
     if (playCelebration && !state.riddleVisited) {
       state.riddleVisited = true;
@@ -1138,11 +1141,19 @@
       playSfx(data.revealSfx || "../../audio/sfx-found-chime.mp3", true);
       fireBurst(jumpTaskBtn);
     }
+    if (searchInStageCard) jumpTaskBtn.hidden = true;
+    if (riddlePanel) riddlePanel.hidden = false;
     if (terminalRiddleEl && data.terminalRiddleText && !typeStarted && (!taskDetails || taskDetails.open)) {
       runTerminalTypewriter();
     }
     if (riddlePanel) {
-      riddlePanel.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+      riddlePanel.scrollIntoView({
+        behavior: prefersReduced ? "auto" : "smooth",
+        block: searchInStageCard ? "nearest" : "start",
+      });
+      if (searchInStageCard) {
+        hintsContainer.querySelector(".hint-trigger")?.focus({ preventScroll: true });
+      }
     }
   }
 
