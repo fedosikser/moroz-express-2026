@@ -1331,18 +1331,16 @@
     });
   }
 
-  // Сначала открытые подсказки по порядку, затем кнопка следующей.
+  // Сверху следующая закрытая подсказка, ниже открытые от последней к первой.
   function renderHints() {
     if (!hintVoiceDialog) return;
     const nextIdx = data.hints.findIndex(function (_, idx) {
       return !state.hintsOpened.includes(idx);
     });
-    const openedIndices = data.hints.map(function (_, idx) {
-      return idx;
-    }).filter(function (idx) {
-      return state.hintsOpened.includes(idx);
-    });
-    const visibleIndices = nextIdx === -1 ? openedIndices : [...openedIndices, nextIdx];
+    const openedIndices = data.hints.flatMap(function (_, idx) {
+      return state.hintsOpened.includes(idx) ? [idx] : [];
+    }).reverse();
+    const visibleIndices = nextIdx === -1 ? openedIndices : [nextIdx, ...openedIndices];
     const buttons = visibleIndices.map(function (idx) {
       const hint = data.hints[idx];
       const opened = state.hintsOpened.includes(idx);
@@ -1351,7 +1349,7 @@
       btn.type = "button";
       btn.className = opened ? "hint-trigger hint-trigger--opened" : "hint-trigger";
       btn.dataset.hintIndex = String(idx);
-      btn.textContent = opened || idx === data.hints.length - 1 ? hint.label : "Подсказка";
+      btn.textContent = hint.label;
       if (opened) btn.setAttribute("aria-label", hint.label + " — перечитать");
       btn.addEventListener("click", function () {
         returnHintIdx = idx;
