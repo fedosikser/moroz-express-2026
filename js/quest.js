@@ -334,8 +334,7 @@
       taskDetails.appendChild(summary);
       taskDetails.appendChild(content);
       hintsContainer.insertAdjacentElement("afterend", taskDetails);
-      hintsHeading.textContent = "Нужна подсказка?";
-      hintsHeading.classList.add("hints-heading");
+      hintsHeading.remove();
       if (jumpTaskBtn) {
         const label = jumpTaskBtn.querySelector("span");
         if (label) label.textContent = data.id === "start" ? "Начать поиск ↓" : "Мы нашли посылку! ↓";
@@ -1130,7 +1129,7 @@
 
   function markFoundAndScroll(playCelebration) {
     if (riddlePanel) riddlePanel.hidden = false;
-    if (celebrationBanner) celebrationBanner.hidden = false;
+    if (celebrationBanner && !hintVoiceDialog) celebrationBanner.hidden = false;
     if (playCelebration && !state.riddleVisited) {
       state.riddleVisited = true;
       saveState();
@@ -1158,7 +1157,7 @@
   }
 
   if (state.riddleVisited) {
-    if (celebrationBanner) celebrationBanner.hidden = false;
+    if (celebrationBanner && !hintVoiceDialog) celebrationBanner.hidden = false;
   }
 
   if (taskDetails && terminalRiddleEl) {
@@ -1221,58 +1220,31 @@
     hintVoiceDialog.addEventListener("close", function () {
       stopHintVoice();
       activeHintIdx = null;
+      renderHints();
+      const nextTrigger = hintsContainer.querySelector(".hint-trigger");
+      if (nextTrigger) nextTrigger.focus({ preventScroll: true });
     });
   }
 
-  // Подсказки появляются по одной и открываются сразу.
-  const KEY_ICON =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l3 3M14 8l2 2"/></svg>';
-  const CHECK_ICON =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
-
+  // Следующая подсказка появляется после закрытия текущей.
   function renderHints() {
-    if (!hintsContainer || !Array.isArray(data.hints) || data.hints.length === 0) return;
-    hintsContainer.innerHTML = "";
-    data.hints.forEach(function (hint, idx) {
-      const opened = state.hintsOpened.indexOf(idx) !== -1;
-      const unlocked = idx === 0 || state.hintsOpened.indexOf(idx - 1) !== -1;
-      if (!opened && !unlocked) return;
-
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "hint-trigger";
-      if (opened) btn.classList.add("is-opened");
-      else btn.classList.add("is-next");
-      if (idx === data.hints.length - 1) btn.classList.add("hint-trigger--final");
-      btn.dataset.hintIdx = String(idx);
-
-      const left = document.createElement("span");
-      left.className = "hint-trigger-left";
-      left.innerHTML = (opened ? CHECK_ICON : KEY_ICON) + "<span>" + hint.label + "</span>";
-
-      const status = document.createElement("span");
-      status.className = "hint-status";
-      status.textContent = opened ? "Открыть снова" : "Открыть →";
-
-      btn.appendChild(left);
-      btn.appendChild(status);
-      btn.addEventListener("click", function () {
-        if (opened) showHintDialog(idx);
-        else revealHint(idx);
-      });
-      hintsContainer.appendChild(btn);
+    if (!hintVoiceDialog) return;
+    const nextIdx = data.hints.findIndex(function (_, idx) {
+      return !state.hintsOpened.includes(idx);
     });
-  }
+    const finalIdx = data.hints.length - 1;
+    const idx = nextIdx === -1 ? finalIdx : nextIdx;
 
-  function revealHint(idx) {
-    if (state.hintsOpened.indexOf(idx) === -1) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "hint-trigger";
+    btn.textContent = data.hints[idx].label;
+    btn.addEventListener("click", function () {
+      if (!showHintDialog(idx) || state.hintsOpened.includes(idx)) return;
       state.hintsOpened.push(idx);
       saveState();
-      renderHints();
-      const trigger = hintsContainer.querySelector('[data-hint-idx="' + idx + '"]');
-      if (trigger) trigger.focus({ preventScroll: true });
-    }
-    showHintDialog(idx);
+    });
+    hintsContainer.replaceChildren(btn);
   }
 
   renderHints();

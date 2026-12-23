@@ -493,6 +493,7 @@ body.has-tester-bar .first-screen {
 /* КОМПАКТНАЯ КАРТОЧКА ПЕРВОГО ЭКРАНА (Уровень 2 Субтитры + Уровень 3 Плеер + Уровень 4 Кнопка) */
 .stage-card {
   flex-shrink: 0;
+  min-width: 0;
   background: var(--surface);
   color: var(--surface-ink);
   border: var(--border-w) solid var(--surface-border);
@@ -583,6 +584,8 @@ body.has-tester-bar .first-screen {
 /* УРОВЕНЬ 2: ОБЛАКО ЖИВЫХ СУБТИТРОВ (сразу под маскотом!) */
 .live-subtitle {
   position: relative;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 11px 13px;
   border-radius: 14px;
   background: var(--paper-warm);
@@ -694,6 +697,7 @@ body.subtitles-off .live-subtitle {
 
 /* УРОВЕНЬ 3: ВКЛЮЧЕНИЕ ЗВУКОВОЙ ДОРОЖКИ И ГЛАВЫ */
 .player-box {
+  min-width: 0;
   background: var(--surface-alt);
   border: 1.5px solid rgba(29, 23, 21, 0.16);
   border-radius: 14px;
@@ -768,6 +772,7 @@ body.subtitles-off .live-subtitle {
 }
 
 .player-title-row {
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -775,6 +780,8 @@ body.subtitles-off .live-subtitle {
 }
 
 .player-label {
+  min-width: 0;
+  max-width: 100%;
   font-family: var(--font-display);
   font-size: 13px;
   font-weight: 700;
@@ -805,7 +812,9 @@ body.subtitles-off .live-subtitle {
 .seek-range {
   -webkit-appearance: none;
   appearance: none;
-  flex: 1;
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
   height: 24px;
   background: transparent;
   cursor: pointer;
@@ -850,11 +859,13 @@ body.subtitles-off .live-subtitle {
 
 .chapters-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
 .chapter-btn {
-  flex: 1 1 0;
+  flex: 1 1 min(100%, 90px);
+  min-width: 0;
   min-height: 33px;
   padding: 4px 10px;
   border-radius: var(--pill-radius);
@@ -865,7 +876,8 @@ body.subtitles-off .live-subtitle {
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .theme-terminal .chapter-btn,
@@ -881,6 +893,7 @@ body.subtitles-off .live-subtitle {
 
 .player-error {
   margin: 0;
+  overflow-wrap: anywhere;
   font-size: 12.5px;
   color: var(--red);
   font-weight: 700;
@@ -1106,117 +1119,18 @@ body.subtitles-off .live-subtitle {
   gap: 8px;
 }
 
-.hints-heading {
-  font-size: 20px;
-}
-
 .hint-trigger {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
   width: 100%;
-  min-height: 44px;
+  min-height: 48px;
   padding: 9px 13px;
-  border-radius: 11px;
   border: 2px solid var(--surface-border);
-  background: var(--surface-alt);
-  color: var(--surface-ink);
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 700;
-  text-align: left;
-  cursor: pointer;
-}
-
-.hint-trigger:disabled {
-  opacity: 0.52;
-  cursor: not-allowed;
-}
-
-.hint-trigger.is-opened {
-  background: rgba(111, 145, 118, 0.16);
-  border-color: var(--sage-deep);
-}
-
-.hint-trigger.is-next {
-  min-height: 54px;
-  background: var(--accent);
-  border-color: var(--surface-border);
-  color: var(--accent-contrast);
-  box-shadow: 2px 3px 0 var(--surface-border);
-}
-
-.hint-trigger.is-next .hint-status {
-  color: var(--accent-contrast);
-}
-
-.theme-terminal .hint-trigger.is-opened,
-.theme-auto .hint-trigger.is-opened {
-  background: rgba(109, 240, 149, 0.12);
-  border-color: #6df095;
-}
-
-.hint-trigger--final {
-  border-color: var(--red);
-}
-
-.theme-terminal .hint-trigger--final,
-.theme-auto .hint-trigger--final {
-  border-color: var(--gold);
-}
-
-.hint-trigger-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.hint-trigger svg {
-  width: 17px;
-  height: 17px;
-  flex-shrink: 0;
-}
-
-.hint-status {
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--surface-muted);
-  flex-shrink: 0;
-}
-
-.hint-body {
-  padding: 10px 12px;
   border-radius: 11px;
-  background: var(--paper-warm);
-  border: 1.5px solid rgba(29, 23, 21, 0.16);
-  color: var(--ink);
-  font-size: 14px;
-  line-height: 1.46;
-}
-
-.theme-terminal .hint-body {
-  background: #0d1612;
-  border-color: #498d60;
-  color: #e2f7e8;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-}
-
-.theme-auto .hint-body {
-  background: #101824;
-  border-color: #45a9c4;
-  color: #ebf6fb;
-}
-
-.hint-body strong {
-  display: block;
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-family: var(--font-display);
-  font-size: 12px;
-  color: var(--accent-strong);
-  margin-bottom: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .task-details {
@@ -1242,11 +1156,6 @@ body.subtitles-off .live-subtitle {
   flex-direction: column;
   gap: 10px;
   padding: 13px 2px 2px;
-}
-
-.theme-terminal .hint-body strong,
-.theme-auto .hint-body strong {
-  color: var(--dot-color);
 }
 
 /* Компактный спойлер полного текста */
@@ -1286,15 +1195,16 @@ body.subtitles-off .live-subtitle {
   overflow: visible;
 }
 
-/* Одна говорящая подсказка поверх сцены Точки 1 */
+/* Одна говорящая подсказка поверх сцены */
 .hint-voice-dialog {
   width: min(92vw, 390px);
   max-height: 92dvh;
   margin: auto;
   padding: 0;
   border: 0;
+  border-radius: 20px;
   background: transparent;
-  overflow: visible;
+  overflow: auto;
 }
 
 .hint-voice-dialog::backdrop {
@@ -1320,8 +1230,9 @@ body.subtitles-off .live-subtitle {
 }
 
 .hint-voice-mascot {
-  width: min(54vw, 210px);
-  height: min(54vw, 210px);
+  width: min(54vw, 29dvh, 210px);
+  height: min(54vw, 29dvh, 210px);
+  flex-shrink: 0;
   object-fit: contain;
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.2));
 }
@@ -1349,6 +1260,7 @@ body.subtitles-off .live-subtitle {
 
 .hint-voice-text {
   margin: 0;
+  overflow-wrap: anywhere;
   font-size: 15px;
   line-height: 1.5;
 }
