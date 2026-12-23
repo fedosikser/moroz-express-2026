@@ -1331,7 +1331,7 @@
     });
   }
 
-  // Открытые подсказки доступны для перечитывания. Вперёд ведёт одна кнопка.
+  // Сначала открытые подсказки по порядку, затем кнопка следующей.
   function renderHints() {
     if (!hintVoiceDialog) return;
     const nextIdx = data.hints.findIndex(function (_, idx) {
@@ -1341,8 +1341,8 @@
       return idx;
     }).filter(function (idx) {
       return state.hintsOpened.includes(idx);
-    }).reverse();
-    const visibleIndices = nextIdx === -1 ? openedIndices : [nextIdx, ...openedIndices];
+    });
+    const visibleIndices = nextIdx === -1 ? openedIndices : [...openedIndices, nextIdx];
     const buttons = visibleIndices.map(function (idx) {
       const hint = data.hints[idx];
       const opened = state.hintsOpened.includes(idx);
