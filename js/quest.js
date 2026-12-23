@@ -312,8 +312,8 @@
   if (searchInStageCard) {
     riddlePanel.classList.replace("below-fold-card", "search-panel");
     jumpTaskBtn.insertAdjacentElement("afterend", riddlePanel);
-    riddlePanel.hidden = !state.riddleVisited;
-    jumpTaskBtn.hidden = state.riddleVisited;
+    riddlePanel.hidden = false;
+    jumpTaskBtn.hidden = true;
   }
   let taskDetails = null;
 
@@ -341,10 +341,6 @@
       taskDetails.appendChild(content);
       hintsContainer.insertAdjacentElement("afterend", taskDetails);
       hintsHeading.remove();
-      if (jumpTaskBtn) {
-        const label = jumpTaskBtn.querySelector("span");
-        if (label) label.textContent = data.id === "start" ? "Начать поиск" : "Мы нашли посылку!";
-      }
     }
   }
 
@@ -1141,23 +1137,16 @@
       playSfx(data.revealSfx || "../../audio/sfx-found-chime.mp3", true);
       fireBurst(jumpTaskBtn);
     }
-    if (searchInStageCard) jumpTaskBtn.hidden = true;
     if (riddlePanel) riddlePanel.hidden = false;
     if (terminalRiddleEl && data.terminalRiddleText && !typeStarted && (!taskDetails || taskDetails.open)) {
       runTerminalTypewriter();
     }
     if (riddlePanel) {
-      riddlePanel.scrollIntoView({
-        behavior: prefersReduced ? "auto" : "smooth",
-        block: searchInStageCard ? "nearest" : "start",
-      });
-      if (searchInStageCard) {
-        hintsContainer.querySelector(".hint-trigger")?.focus({ preventScroll: true });
-      }
+      riddlePanel.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
     }
   }
 
-  if (jumpTaskBtn) {
+  if (jumpTaskBtn && !searchInStageCard) {
     jumpTaskBtn.addEventListener("click", function () {
       // Если звук ещё не был запущен — запускаем сразу вместе с переходом!
       if (voiceAudio && voiceAudio.paused && voiceAudio.currentTime === 0) {
@@ -1260,7 +1249,7 @@
   function showHintConfirmation(idx, step) {
     activeHintIdx = idx;
     confirmStep = step;
-    const steps = HINT_CONFIRM_STEPS[idx] || HINT_CONFIRM_STEPS[0];
+    const steps = HINT_CONFIRM_STEPS[Math.min(idx, HINT_CONFIRM_STEPS.length - 1)];
     const prompt = steps[step];
     hintVoiceMascot.hidden = false;
     hintVoiceMascot.src = prompt.sticker;
@@ -1348,23 +1337,28 @@
     const nextIdx = data.hints.findIndex(function (_, idx) {
       return !state.hintsOpened.includes(idx);
     });
-    const buttons = [];
-    data.hints.forEach(function (hint, idx) {
+    const openedIndices = data.hints.map(function (_, idx) {
+      return idx;
+    }).filter(function (idx) {
+      return state.hintsOpened.includes(idx);
+    }).reverse();
+    const visibleIndices = nextIdx === -1 ? openedIndices : [nextIdx, ...openedIndices];
+    const buttons = visibleIndices.map(function (idx) {
+      const hint = data.hints[idx];
       const opened = state.hintsOpened.includes(idx);
-      if (!opened && idx !== nextIdx) return;
 
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = opened ? "hint-trigger hint-trigger--opened" : "hint-trigger";
       btn.dataset.hintIndex = String(idx);
-      btn.textContent = hint.label;
+      btn.textContent = opened || idx === data.hints.length - 1 ? hint.label : "Подсказка";
       if (opened) btn.setAttribute("aria-label", hint.label + " — перечитать");
       btn.addEventListener("click", function () {
         returnHintIdx = idx;
         if (opened) showHintDialog(idx);
         else showHintConfirmation(idx, 0);
       });
-      buttons.push(btn);
+      return btn;
     });
     hintsContainer.replaceChildren(...buttons);
   }
