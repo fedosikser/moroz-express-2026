@@ -244,7 +244,6 @@
 
   // DOM элементы
   const mascotImg = document.getElementById("mascotImg");
-  const sceneCameoImg = document.getElementById("sceneCameoImg");
   const stampOverlay = document.getElementById("stampOverlay");
   const musicBtn = document.getElementById("musicBtn");
   const musicLabel = document.getElementById("musicLabel");
@@ -737,18 +736,15 @@
     }
   }
 
-  function updateSceneCameo(currentTime) {
-    if (!sceneCameoImg || !Array.isArray(data.cameos)) return;
-    const cameo = data.cameos.find(function (item) {
+  function updateVisualCutaway(currentTime) {
+    if (!mascotImg || !Array.isArray(data.visualCutaways)) return;
+    const cutaway = data.visualCutaways.find(function (item) {
       return currentTime >= item.start && currentTime < item.end;
     });
-    if (!cameo) {
-      sceneCameoImg.hidden = true;
-      return;
+    if (cutaway) {
+      setMascot(cutaway.img, cutaway.alt || "", "cutaway");
     }
-    if (sceneCameoImg.getAttribute("src") !== cameo.img) sceneCameoImg.src = cameo.img;
-    if (cameo.alt) sceneCameoImg.alt = cameo.alt;
-    sceneCameoImg.hidden = false;
+    mascotImg.classList.toggle("is-talking", !voiceAudio.paused && !cutaway);
   }
 
   function preloadSubtitlesAndMoods(subData) {
@@ -812,7 +808,6 @@
     });
 
     voiceAudio.addEventListener("timeupdate", function () {
-      updateSceneCameo(voiceAudio.currentTime);
       if (!isSeeking && seekRange && isFinite(voiceAudio.duration) && voiceAudio.duration > 0) {
         seekRange.value = String(voiceAudio.currentTime);
         seekRange.max = String(voiceAudio.duration);
@@ -831,6 +826,7 @@
         }
         if (activeCue) setMascot(activeCue.img, activeCue.alt || "");
       }
+      updateVisualCutaway(voiceAudio.currentTime);
     });
 
     voiceAudio.addEventListener("ended", function () {

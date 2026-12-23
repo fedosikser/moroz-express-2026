@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,700;1,400&family=Rubik:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20261223-9" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20261223-11" />
 </head>
 <body class="theme-radio">
   <div class="scene-bg" style="background-image: url('../../img/bg/scene-00-hall.webp');" aria-hidden="true"></div>
@@ -42,7 +42,6 @@
       <section class="hero-stage" aria-label="Сцена с Дедом Морозом">
         <div class="mascot-wrap">
           <img id="mascotImg" class="mascot-img" src="../../img/stickers/santa-01-radio.webp" alt="Дед Мороз с рацией Мороз-1" width="300" height="300" />
-          <img id="sceneCameoImg" class="scene-cameo" src="../../img/stickers/reindeer-02-sunglasses-wheel.webp" alt="Олень стоит в новогодней пробке" width="160" height="160" hidden />
           <img id="stampOverlay" class="stamp-overlay" src="../../img/stamp-moroz-express.svg" alt="Штамп Доставлено досрочно" />
         </div>
       </section>
@@ -121,18 +120,16 @@
     <div class="roast-card soundcheck-card">
       <section class="soundcheck-step soundcheck-intro" id="soundCheckIntro">
         <img class="roast-sticker" src="../../img/stickers/santa-01-radio.webp" alt="Дед Мороз приглашает семью на квест" />
-        <span class="soundcheck-kicker">ООО «Мороз Экспресс» · Семейный рейс</span>
         <h2 class="roast-title" id="scTitle">Вся семья на связи?</h2>
-        <p class="roast-text">Дед Мороз приглашает вас в новогодний квест. Ищите посылки всей семьёй, слушайте героев и разгадывайте задания на смекалку. Приключение может занять до получаса.</p>
+        <p class="roast-text">Дед Мороз зовёт всю семью искать посылки. Слушайте историю и разгадывайте загадки вместе — это займёт около получаса.</p>
         <button class="primary-btn soundcheck-start-btn" id="soundCheckIntroBtn" type="button">
           <span>Начать квест →</span>
         </button>
       </section>
       <section class="soundcheck-step soundcheck-audio" id="soundCheckAudioStep" hidden>
         <img class="roast-sticker" src="../../img/stickers/santa-07-attention.webp" alt="Дед Мороз проверяет связь" />
-        <span class="soundcheck-kicker">Перед выходом в эфир</span>
         <h2 class="roast-title" id="scSoundTitle">Проверим звук</h2>
-        <p class="roast-text">В квесте будут голоса героев и музыка. Прибавьте громкость, включите песню и проверьте, слышно ли её.</p>
+        <p class="roast-text">Включите музыку и проверьте громкость.</p>
         <div class="soundcheck-actions">
           <button class="soundcheck-test-btn" id="soundCheckTestBtn" type="button" aria-pressed="false">
             ♫ Включить музыку
@@ -160,19 +157,8 @@
       bgAudio: "../../audio/bg-winter-music.mp3?v=20261223-10",
       revealSfx: "../../audio/sfx-radio-static.mp3",
       hintSfx: "../../audio/sfx-radio-static.mp3",
-      cameos: [
+      visualCutaways: [
         { start: 7.44, end: 17.52, img: "../../img/stickers/reindeer-02-sunglasses-wheel.webp", alt: "Олень стоит в новогодней пробке" }
-      ],
-      cues: [
-        { t: 0.0, img: "../../img/stickers/santa-01-radio.webp", alt: "Дед Мороз с рацией" },
-        { t: 4.5, img: "../../img/stickers/santa-07-attention.webp", alt: "Дед Мороз выходит на связь" },
-        { t: 9.0, img: "../../img/stickers/santa-02-panic.webp", alt: "Дед Мороз рассказывает об оленях в пробке" },
-        { t: 14.5, img: "../../img/stickers/tree-01-trumpet.webp", alt: "Праздничная ёлка с трубой" },
-        { t: 21.0, img: "../../img/stickers/santa-02-panic.webp", alt: "Дед Мороз в панике" },
-        { t: 26.5, img: "../../img/stickers/kuzma-06-snowdrift-dizzy.webp", alt: "Стажёр Кузьма в сугробе" },
-        { t: 33.0, img: "../../img/stickers/santa-04-detective.webp", alt: "Дед Мороз с лупой" },
-        { t: 40.5, img: "../../img/stickers/lori-02-listening-ear.webp", alt: "Добрый пёс прислушивается" },
-        { t: 48.0, img: "../../img/stickers/santa-01-radio.webp", alt: "Связь обрывается" }
       ],
       hints: [
         {
@@ -196,6 +182,6 @@
       ]
     };
   </script>
-  <script src="../../js/quest.js?v=20261223-10"></script>
+  <script src="../../js/quest.js?v=20261223-11"></script>
 </body>
 </html>
