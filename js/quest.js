@@ -891,7 +891,7 @@
         if (!soundCheckMusic) return;
         if (!soundCheckMusic.paused) {
           soundCheckMusic.pause();
-          soundCheckTestBtn.textContent = "♫ Слушать ещё раз";
+          soundCheckTestBtn.textContent = "♫ Продолжить музыку";
           soundCheckTestBtn.setAttribute("aria-pressed", "false");
           if (soundCheckStatus) soundCheckStatus.textContent = "Музыка на паузе. Можно включить снова.";
           return;
