@@ -354,15 +354,14 @@ body.has-tester-bar .first-screen {
 
 /* УРОВЕНЬ 1: КРУПНЫЙ МАСКОТ В СЦЕНЕ */
 .hero-stage {
+  --mascot-size: clamp(291px, 49dvh, 397px);
   position: relative;
-  flex: 1 1 auto;
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  min-height: 230px;
-  max-height: 360px;
-  padding: 2px 4px 0;
+  padding: 42px 4px 12px;
 }
 
 .mascot-wrap {
@@ -371,16 +370,13 @@ body.has-tester-bar .first-screen {
   align-items: flex-end;
   justify-content: center;
   width: 100%;
-  height: 100%;
-  min-height: 224px;
-  max-height: 320px;
 }
 
 .mascot-img {
-  max-width: 92%;
-  max-height: 305px;
-  width: auto;
-  height: 100%;
+  display: block;
+  width: min(92%, var(--mascot-size));
+  height: auto;
+  aspect-ratio: 1;
   object-fit: contain;
   object-position: center bottom;
   transform-origin: center bottom;
@@ -425,10 +421,11 @@ body.has-tester-bar .first-screen {
 .stage-overlay-row {
   width: 100%;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  margin-top: 4px;
+  margin-top: 14px;
   z-index: 4;
 }
 
@@ -1881,14 +1878,7 @@ body.subtitles-off .live-subtitle {
 
 @media (max-height: 750px) {
   .hero-stage {
-    min-height: 196px;
-  }
-  .mascot-wrap {
-    min-height: 190px;
-    max-height: 256px;
-  }
-  .mascot-img {
-    max-height: 246px;
+    --mascot-size: clamp(247px, 46dvh, 320px);
   }
   .live-subtitle {
     min-height: 72px;
