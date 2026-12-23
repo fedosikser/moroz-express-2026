@@ -18,8 +18,8 @@
   const STORAGE_TESTER = "moroz_tester_mode";
   const STORAGE_TESTER_ROUTES = "moroz_tester_routes";
 
-  const BG_NORMAL_VOL = 0.42;
-  const BG_DUCKED_VOL = 0.055;
+  const BG_NORMAL_VOL = 0.82;
+  const BG_DUCKED_VOL = 0.18;
   const BG_OFF_VOL = 0.0;
   const VOICE_VOL = 1.0;
 
@@ -275,6 +275,9 @@
   const hintVoiceText = document.getElementById("hintVoiceText");
   const hintVoiceReplay = document.getElementById("hintVoiceReplay");
   const hintVoiceClose = document.getElementById("hintVoiceClose");
+  if (riddlePanel && Array.isArray(data.hints) && data.hints.length) {
+    riddlePanel.hidden = !state.riddleVisited;
+  }
   let taskDetails = null;
 
   if (riddlePanel && hintsContainer && Array.isArray(data.hints) && data.hints.length) {
@@ -304,7 +307,7 @@
       hintsHeading.classList.add("hints-heading");
       if (jumpTaskBtn) {
         const label = jumpTaskBtn.querySelector("span");
-        if (label) label.textContent = "Подсказки ↓";
+        if (label) label.textContent = data.id === "start" ? "Начать поиск ↓" : "Мы нашли посылку! ↓";
       }
     }
   }
@@ -1071,6 +1074,7 @@
   }
 
   function markFoundAndScroll(playCelebration) {
+    if (riddlePanel) riddlePanel.hidden = false;
     if (stampOverlay && data.stampOnReveal) {
       stampOverlay.classList.add("is-visible");
     }

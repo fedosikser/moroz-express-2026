@@ -977,6 +977,10 @@ body.has-tester-bar .first-screen {
   scroll-margin-top: 12px;
 }
 
+.below-fold-card[hidden] {
+  display: none;
+}
+
 .section-heading {
   margin: 0;
   font-family: var(--font-display);
@@ -1334,8 +1338,8 @@ body.has-tester-bar .first-screen {
 }
 
 .hint-voice-mascot {
-  width: min(42vw, 160px);
-  height: min(42vw, 160px);
+  width: min(54vw, 210px);
+  height: min(54vw, 210px);
   object-fit: contain;
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.2));
 }
