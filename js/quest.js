@@ -280,7 +280,25 @@
   const riddlePanel = document.getElementById("riddlePanel");
   const celebrationBanner = document.getElementById("celebrationBanner");
   const hintsContainer = document.getElementById("hintsContainer");
+  if (hintsContainer && Array.isArray(data.hints) && data.hints.length) {
+    document.body.insertAdjacentHTML("beforeend", `
+    <dialog class="hint-voice-dialog" id="hintVoiceDialog" aria-labelledby="hintVoiceTitle" aria-describedby="hintVoiceText">
+      <div class="hint-voice-card">
+        <img class="hint-voice-mascot" id="hintVoiceMascot" alt="" />
+        <span class="wave hint-voice-wave" id="hintVoiceWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="hint-voice-kicker" id="hintVoiceSpeaker"></span>
+        <h2 class="hint-voice-title" id="hintVoiceTitle"></h2>
+        <p class="hint-voice-text" id="hintVoiceText"></p>
+        <div class="hint-voice-actions">
+          <button class="secondary-btn" id="hintVoiceReplay" type="button">🔊 Повторить</button>
+          <button class="primary-btn" id="hintVoiceClose" type="button" autofocus>Вернуться к поиску</button>
+        </div>
+      </div>
+    </dialog>
+    `);
+  }
   const hintVoiceDialog = document.getElementById("hintVoiceDialog");
+  const hintDefaultSticker = mascotImg ? mascotImg.getAttribute("src") : null;
   const hintVoiceMascot = document.getElementById("hintVoiceMascot");
   const hintVoiceWave = document.getElementById("hintVoiceWave");
   const hintVoiceSpeaker = document.getElementById("hintVoiceSpeaker");
@@ -566,11 +584,10 @@
     hintVoiceDuckActive = true;
     duckPush();
     const release = function () {
+      if (hintVoiceAudio !== a) return;
       if (hintVoiceMascot) hintVoiceMascot.classList.remove("is-talking");
       if (hintVoiceWave) hintVoiceWave.classList.remove("is-on");
-      if (hintVoiceAudio === a) {
-        hintVoiceAudio = null;
-      }
+      hintVoiceAudio = null;
       if (hintVoiceDuckActive) {
         hintVoiceDuckActive = false;
         duckPop();
@@ -581,7 +598,7 @@
     const p = a.play();
     if (p && typeof p.then === "function") {
       p.then(function () {
-        if (hintVoiceDialog && hintVoiceDialog.open) {
+        if (hintVoiceAudio === a && hintVoiceDialog && hintVoiceDialog.open) {
           if (hintVoiceMascot) hintVoiceMascot.classList.add("is-talking");
           if (hintVoiceWave) hintVoiceWave.classList.add("is-on");
         }
@@ -1173,16 +1190,18 @@
     if (!hintVoiceDialog || !data.hints || !data.hints[idx]) return false;
     const hint = data.hints[idx];
     activeHintIdx = idx;
-    if (hintVoiceMascot && hint.revealSticker) {
-      hintVoiceMascot.src = hint.revealSticker;
-      hintVoiceMascot.alt = hint.speaker || "Герой подсказывает";
-    }
-    if (hintVoiceSpeaker) hintVoiceSpeaker.textContent = hint.speaker || hint.subtitle || "Подсказка в эфире";
-    if (hintVoiceTitle) hintVoiceTitle.textContent = hint.label;
-    if (hintVoiceText) hintVoiceText.textContent = hint.text;
-    if (!hintVoiceDialog.open) hintVoiceDialog.showModal();
+    const sticker = hint.revealSticker || data.hintSticker || hintDefaultSticker;
+    hintVoiceMascot.hidden = !sticker;
+    if (sticker) hintVoiceMascot.src = sticker;
+    hintVoiceSpeaker.textContent = hint.speaker || data.hintSpeaker || hint.subtitle || "";
+    hintVoiceSpeaker.hidden = !hintVoiceSpeaker.textContent;
+    hintVoiceTitle.textContent = hint.label;
+    hintVoiceText.textContent = hint.text;
     const clip = resolveHintAudio(idx, hint);
+    hintVoiceReplay.hidden = !clip;
+    if (!hintVoiceDialog.open) hintVoiceDialog.showModal();
     if (clip) playHintVoice(clip);
+    else playSfx(data.hintSfx || "../../audio/sfx-terminal-beep.mp3", true);
     return true;
   }
 
@@ -1233,32 +1252,15 @@
 
       const status = document.createElement("span");
       status.className = "hint-status";
-      status.textContent = opened ? (data.hintPresentation === "dialog" ? "🔊 Послушать" : "🔊 Слушать") : "Открыть →";
+      status.textContent = opened ? "Открыть снова" : "Открыть →";
 
       btn.appendChild(left);
       btn.appendChild(status);
       btn.addEventListener("click", function () {
-        if (opened) {
-          if (data.hintPresentation === "dialog" && showHintDialog(idx)) return;
-          const clip = resolveHintAudio(idx, hint);
-          if (clip) playHintVoice(clip);
-          return;
-        }
-        revealHint(idx);
+        if (opened) showHintDialog(idx);
+        else revealHint(idx);
       });
       hintsContainer.appendChild(btn);
-
-      if (opened && data.hintPresentation !== "dialog") {
-        const body = document.createElement("div");
-        body.className = "hint-body";
-        const strong = document.createElement("strong");
-        strong.textContent = hint.subtitle || hint.label;
-        const p = document.createElement("span");
-        p.textContent = hint.text;
-        body.appendChild(strong);
-        body.appendChild(p);
-        hintsContainer.appendChild(body);
-      }
     });
   }
 
@@ -1266,20 +1268,11 @@
     if (state.hintsOpened.indexOf(idx) === -1) {
       state.hintsOpened.push(idx);
       saveState();
+      renderHints();
+      const trigger = hintsContainer.querySelector('[data-hint-idx="' + idx + '"]');
+      if (trigger) trigger.focus({ preventScroll: true });
     }
-    const hintClip = resolveHintAudio(idx, data.hints[idx]);
-    if (data.hintPresentation === "dialog" && showHintDialog(idx)) {
-      // Текст и говорящий персонаж показаны только в окне подсказки.
-    } else if (hintClip) {
-      playHintVoice(hintClip);
-    } else {
-      stopHintVoice();
-      playSfx(data.hintSfx || "../../audio/sfx-terminal-beep.mp3", true);
-    }
-    if (data.hints[idx] && data.hints[idx].revealSticker) {
-      setMascot(data.hints[idx].revealSticker, "");
-    }
-    renderHints();
+    showHintDialog(idx);
   }
 
   renderHints();

@@ -136,21 +136,6 @@
     </footer>
   </main>
 
-  <dialog class="hint-voice-dialog" id="hintVoiceDialog" aria-labelledby="hintVoiceTitle" aria-describedby="hintVoiceText">
-    <div class="hint-voice-card">
-      <img class="hint-voice-mascot" id="hintVoiceMascot" src="../../img/stickers/kuzma-03-thumbs-up.webp" alt="Эльф-диспетчер" />
-      <span class="wave hint-voice-wave" id="hintVoiceWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="hint-voice-kicker" id="hintVoiceSpeaker">Эльф-диспетчер на связи</span>
-      <h2 class="hint-voice-title" id="hintVoiceTitle">Подсказка 1</h2>
-      <p class="hint-voice-text" id="hintVoiceText"></p>
-      <div class="hint-voice-actions">
-        <button class="secondary-btn" id="hintVoiceReplay" type="button">🔊 Повторить</button>
-        <button class="primary-btn" id="hintVoiceClose" type="button">Вернуться к поиску</button>
-      </div>
-    </div>
-  </dialog>
-
-
   <script>
     window.STATION_DATA = {
       id: "point-1",
@@ -162,7 +147,6 @@
       bgAudio: "../../audio/bg-point1-drive.mp3?v=20261223-10",
       revealSfx: "../../audio/sfx-found-chime.mp3",
       hintSfx: "../../audio/sfx-phone-ring-cut.mp3",
-      hintPresentation: "dialog",
       bonus: {
         audio: "../../audio/01-lori-thoughts.mp3",
         subtitlesJson: "../../audio/subtitles/01-lori-thoughts.json",
@@ -196,6 +180,6 @@
       ]
     };
   </script>
-  <script src="../../js/quest.js?v=20261223-13"></script>
+  <script src="../../js/quest.js?v=20261223-14"></script>
 </body>
 </html>
