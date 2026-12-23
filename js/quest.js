@@ -287,6 +287,8 @@
         content.appendChild(el);
         el = next;
       }
+      const fullTranscript = riddlePanel.querySelector(".full-transcript-details");
+      if (fullTranscript) content.appendChild(fullTranscript);
       taskDetails.appendChild(summary);
       taskDetails.appendChild(content);
       hintsContainer.insertAdjacentElement("afterend", taskDetails);
