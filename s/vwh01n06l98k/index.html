@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,700;1,400&family=Rubik:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20261223-20" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20261223-21" />
 </head>
 <body class="theme-tv">
   <div class="scene-bg" style="background-image: url('../../img/bg/scene-05-sauna.webp');" aria-hidden="true"></div>
@@ -80,12 +80,12 @@
         </div>
 
         <button class="primary-btn" id="jumpTaskBtn" type="button">
-          <span>Мы нашли посылку! ↓</span>
+          <span>Завершить квест</span>
         </button>
       </section>
     </div>
 
-    <article class="below-fold-card" id="riddlePanel">
+    <article class="below-fold-card" id="riddlePanel" hidden>
       <div class="celebration-banner" id="celebrationBanner" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
@@ -99,6 +99,8 @@
         <p>Ещё раз обнимаем Катю и Сашу — пусть этот тёплый подарок собирает всю семью за столом так же уютно, как прошлогодний. Пора звать всех греться!</p>
         <p>Служба «ООО Мороз Экспресс» благодарит всю семью за весёлый забег по дому и участку. Собирайтесь за общим столом, чтобы открыть все посылки и согреться!</p>
       </div>
+      <a class="primary-btn replay-link" href="../../replay/">Посмотреть, как это было</a>
+      <p class="card-lead">Сохраните ссылку, чтобы снова открыть любой этап.</p>
     </article>
 
     <footer class="page-footer">
@@ -115,6 +117,6 @@
       revealSfx: "../../audio/sfx-found-chime.mp3"
     };
   </script>
-  <script src="../../js/quest.js?v=20261223-20"></script>
+  <script src="../../js/quest.js?v=20261223-21"></script>
 </body>
 </html>

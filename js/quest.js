@@ -91,7 +91,6 @@
   let webAudioReady = false;
   let duckDepth = 0;
   let bgFadeTimer = null;
-  let archiveOpen = false;
 
   // Аудио-элементы
   const bgAudio = data.bgAudio ? new Audio(data.bgAudio) : null;
@@ -210,7 +209,7 @@
   }
 
   function startBgIfAllowed() {
-    if (!bgAudio || !musicEnabled || archiveOpen) return;
+    if (!bgAudio || !musicEnabled) return;
     ensureAudioContext();
     if (bgAudio.paused) {
       applyBgVolume(0.28);
@@ -308,6 +307,15 @@
   const hintVoiceReplay = document.getElementById("hintVoiceReplay");
   const hintVoiceClose = document.getElementById("hintVoiceClose");
   const hintConfirmBtn = document.getElementById("hintConfirmBtn");
+  const replayMode = params.get("replay") === "1";
+  if (replayMode && jumpTaskBtn) {
+    const back = document.createElement("a");
+    back.className = "secondary-btn replay-link";
+    back.href = "../../replay/";
+    back.textContent = "К списку этапов";
+    jumpTaskBtn.parentElement.appendChild(back);
+  }
+  if (riddlePanel?.hidden && state.riddleVisited) riddlePanel.hidden = false;
   const searchInStageCard = Boolean(riddlePanel && hintVoiceDialog && jumpTaskBtn);
   if (searchInStageCard) {
     riddlePanel.classList.replace("below-fold-card", "search-panel");
@@ -618,18 +626,6 @@
     }
     setVoiceUi(false, false);
   }
-
-  window.addEventListener("moroz:archive-open", function () {
-    archiveOpen = true;
-    stopVoice();
-    stopBonus();
-    stopHintVoice();
-    if (bgAudio && !bgAudio.paused) bgAudio.pause();
-  });
-  window.addEventListener("moroz:archive-close", function () {
-    archiveOpen = false;
-    startBgIfAllowed();
-  });
 
   // Запуск основного голосового трека в 1 касание (+ фоновая музыка с ducking)
   function startVoicePlayback(fromGesture) {
@@ -1365,6 +1361,7 @@
 
   // ПАНЕЛЬ ТЕСТИРОВЩИКА (появляется только после захода на секретную страницу теста)
   (function initTesterBar() {
+    if (replayMode) return;
     let enabled = false;
     let payload = null;
     try {
