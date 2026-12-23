@@ -3,8 +3,8 @@
  * 1. Крупный маскот в сцене (~45%)
  * 2. Облако живых субтитров (~20%)
  * 3. Включение звуковой дорожки и главы (~20%)
- * 4. Кнопка перехода к заданию и подсказкам (~10%)
- * Ниже первого экрана (по скроллу или кнопке): загадка, 3 подсказки, полный текст.
+ * 4. Кнопка перехода к подсказкам (~10%)
+ * Ниже первого экрана: подсказки по одной, текст задания по запросу.
  */
 
 :root {
@@ -963,7 +963,7 @@ body.has-tester-bar .first-screen {
   cursor: pointer;
 }
 
-/* ВТОРОЙ ЭКРАН: ЗАДАНИЕ, ПОДСКАЗКИ И СПОЙЛЕР ПОЛНОГО ТЕКСТА */
+/* ВТОРОЙ ЭКРАН: ПОШАГОВЫЕ ПОДСКАЗКИ И ТЕКСТ ПО ЗАПРОСУ */
 .below-fold-card {
   background: var(--surface);
   color: var(--surface-ink);
@@ -1120,6 +1120,10 @@ body.has-tester-bar .first-screen {
   gap: 8px;
 }
 
+.hints-heading {
+  font-size: 20px;
+}
+
 .hint-trigger {
   display: flex;
   align-items: center;
@@ -1147,6 +1151,18 @@ body.has-tester-bar .first-screen {
 .hint-trigger.is-opened {
   background: rgba(111, 145, 118, 0.16);
   border-color: var(--sage-deep);
+}
+
+.hint-trigger.is-next {
+  min-height: 54px;
+  background: var(--accent);
+  border-color: var(--surface-border);
+  color: var(--accent-contrast);
+  box-shadow: 2px 3px 0 var(--surface-border);
+}
+
+.hint-trigger.is-next .hint-status {
+  color: var(--accent-contrast);
 }
 
 .theme-terminal .hint-trigger.is-opened,
@@ -1217,6 +1233,31 @@ body.has-tester-bar .first-screen {
   margin-bottom: 2px;
 }
 
+.task-details {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--surface-muted);
+}
+
+.task-details summary {
+  cursor: pointer;
+  padding: 8px 10px;
+  border: 1.5px solid var(--surface-border);
+  border-radius: 10px;
+  color: var(--surface-ink);
+  background: var(--surface-alt);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.task-details-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 2px 2px;
+}
+
 .theme-terminal .hint-body strong,
 .theme-auto .hint-body strong {
   color: var(--dot-color);
@@ -1248,8 +1289,7 @@ body.has-tester-bar .first-screen {
   color: var(--surface-ink);
 }
 
-/* Диалоги: плашка-подкол И проверка звука на Старте */
-.roast-dialog,
+/* Проверка звука на Старте */
 .soundcheck-dialog {
   width: min(92vw, 390px);
   margin: auto;
@@ -1260,7 +1300,6 @@ body.has-tester-bar .first-screen {
   overflow: visible;
 }
 
-.roast-dialog::backdrop,
 .soundcheck-dialog::backdrop {
   background: rgba(12, 9, 8, 0.75);
   backdrop-filter: blur(5px);

@@ -3,7 +3,7 @@
  * - Обязательная проверка звука на первом QR (Старт) с тестом «дзынь!» и мгновенным стартом эфира в 1 нажатие
  * - Плавный ducking фоновой музыки через Web Audio API GainNode (с откатом на HTMLAudioElement.volume)
  * - Синхронные субтитры (.json + .vtt), кнопки глав «Вступление» / «Сразу к заданию», 13 mood-поз маскота
- * - Многоступенчатые переспросы подсказок (2-3 шага)
+ * - Подсказки по одной, открытие в одно нажатие
  * - Панель тестировщика (только если активирована секретная страница режима теста в localStorage)
  */
 (function () {
@@ -267,13 +267,37 @@
   const riddlePanel = document.getElementById("riddlePanel");
   const celebrationBanner = document.getElementById("celebrationBanner");
   const hintsContainer = document.getElementById("hintsContainer");
+  let taskDetails = null;
 
-  const roastDialog = document.getElementById("roastDialog");
-  const roastSticker = document.getElementById("roastSticker");
-  const roastTitle = document.getElementById("roastTitle");
-  const roastText = document.getElementById("roastText");
-  const roastCancel = document.getElementById("roastCancel");
-  const roastConfirm = document.getElementById("roastConfirm");
+  if (riddlePanel && hintsContainer && Array.isArray(data.hints) && data.hints.length) {
+    const sectionHeading = Array.from(riddlePanel.children).find(function (el) {
+      return el.tagName === "H1" && el.classList.contains("section-heading");
+    });
+    const hintsHeading = hintsContainer.previousElementSibling;
+    if (sectionHeading && hintsHeading) {
+      taskDetails = document.createElement("details");
+      taskDetails.className = "task-details";
+      const summary = document.createElement("summary");
+      summary.textContent = "Прочитать текст задания";
+      const content = document.createElement("div");
+      content.className = "task-details-content";
+      let el = sectionHeading;
+      while (el && el !== hintsHeading) {
+        const next = el.nextElementSibling;
+        content.appendChild(el);
+        el = next;
+      }
+      taskDetails.appendChild(summary);
+      taskDetails.appendChild(content);
+      hintsContainer.insertAdjacentElement("afterend", taskDetails);
+      hintsHeading.textContent = "Нужна подсказка?";
+      hintsHeading.classList.add("hints-heading");
+      if (jumpTaskBtn) {
+        const label = jumpTaskBtn.querySelector("span");
+        if (label) label.textContent = "Подсказки ↓";
+      }
+    }
+  }
 
   const soundCheckDialog = document.getElementById("soundCheckDialog");
   const soundCheckTestBtn = document.getElementById("soundCheckTestBtn");
@@ -1026,7 +1050,7 @@
       playSfx(data.revealSfx || "../../audio/sfx-found-chime.mp3", true);
       fireBurst(jumpTaskBtn);
     }
-    if (terminalRiddleEl && data.terminalRiddleText && !typeStarted) {
+    if (terminalRiddleEl && data.terminalRiddleText && !typeStarted && (!taskDetails || taskDetails.open)) {
       runTerminalTypewriter();
     }
     if (riddlePanel) {
@@ -1051,6 +1075,12 @@
     if (celebrationBanner) celebrationBanner.hidden = false;
   }
 
+  if (taskDetails && terminalRiddleEl) {
+    taskDetails.addEventListener("toggle", function () {
+      if (taskDetails.open && !typeStarted) runTerminalTypewriter();
+    });
+  }
+
   const HINT_VOICE_PREFIX = {
     start: "00",
     "point-1": "01",
@@ -1068,87 +1098,11 @@
     return "../../audio/hints/hint-" + prefix + "-" + suffix + ".mp3";
   }
 
-  // Многоступенчатые переспросы подсказок (2-3 шага) + озвучка подколов
-  const HINT_CONFIRM_STEPS = [
-    [
-      {
-        title: "Точно уверены?",
-        sticker: "../../img/stickers/santa-09-skeptical.webp",
-        audio: "../../audio/hints/tease-hint1-a.mp3",
-        text: "Точно уверены? Вроде ещё не замёрзли, можно подумать минутку.",
-        cancel: "Подумаем ещё",
-        confirm: "Всё равно хочу",
-      },
-      {
-        title: "Последний намёк!",
-        sticker: "../../img/stickers/dispatcher-04-suspicious.webp",
-        audio: "../../audio/hints/tease-hint1-b.mp3",
-        text: "Эй, стажёры, связь и так еле ловит. Ещё разок оглядитесь по сторонам… Ладно, открываю первый намёк?",
-        cancel: "Не надо, сам!",
-        confirm: "Да, открывай",
-      },
-    ],
-    [
-      {
-        title: "Сдаваться рано!",
-        sticker: "../../img/stickers/reindeer-03-side-eye.webp",
-        audio: "../../audio/hints/tease-hint2-a.mp3",
-        text: "Ого, сдаваться рано! Точно нужна вторая подсказка?",
-        cancel: "Держимся",
-        confirm: "Нужна!",
-      },
-      {
-        title: "Записываю в блокнот!",
-        sticker: "../../img/stickers/santa-10-notepad.webp",
-        audio: "../../audio/hints/tease-hint2-b.mp3",
-        text: "Мороз Экспресс записывает в блокнот: «чуть не сдались на ровном месте». Ну вы даёте, олени и то быстрее находят. Точно показать?",
-        cancel: "Упс, сами найдём",
-        confirm: "Показывай",
-      },
-    ],
-    [
-      {
-        title: "Тайна исчезнет!",
-        sticker: "../../img/stickers/santa-07-attention.webp",
-        audio: "../../audio/hints/tease-answer-a.mp3",
-        text: "Последний шанс блеснуть дедукцией. Если нажмёте, тайна исчезнет. Точно смотрим?",
-        cancel: "Не жму!",
-        confirm: "Смотрим",
-      },
-      {
-        title: "Официально сдаёмся?",
-        sticker: "../../img/stickers/santa-11-sigh-shrug.webp",
-        audio: "../../audio/hints/tease-answer-b.mp3",
-        text: "Ну всё, сдаёмся официально. Директор Дед Мороз грустно вздыхает… Вы точно уверены?",
-        cancel: "Передумали",
-        confirm: "Точно-точно",
-      },
-      {
-        title: "Печатаю координаты…",
-        sticker: "../../img/stickers/santa-10-notepad.webp",
-        text: "Печатаю координаты… Последнее слово семьи?",
-        cancel: "Стоп, ищем!",
-        confirm: "Открыть координаты",
-      },
-    ],
-  ];
-
-  const LOCK_ICON =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  // Подсказки появляются по одной и открываются сразу.
   const KEY_ICON =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l3 3M14 8l2 2"/></svg>';
   const CHECK_ICON =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
-
-  let pendingHintIdx = null;
-  let pendingStepIdx = 0;
-
-  function getHintSteps(idx, hint) {
-    if (Array.isArray(hint.confirmSteps) && hint.confirmSteps.length > 0) {
-      return hint.confirmSteps;
-    }
-    return HINT_CONFIRM_STEPS[idx] || HINT_CONFIRM_STEPS[0];
-  }
 
   function renderHints() {
     if (!hintsContainer || !Array.isArray(data.hints) || data.hints.length === 0) return;
@@ -1156,22 +1110,23 @@
     data.hints.forEach(function (hint, idx) {
       const opened = state.hintsOpened.indexOf(idx) !== -1;
       const unlocked = idx === 0 || state.hintsOpened.indexOf(idx - 1) !== -1;
+      if (!opened && !unlocked) return;
 
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "hint-trigger";
       if (opened) btn.classList.add("is-opened");
+      else btn.classList.add("is-next");
       if (idx === data.hints.length - 1) btn.classList.add("hint-trigger--final");
-      btn.disabled = !unlocked && !opened;
       btn.dataset.hintIdx = String(idx);
 
       const left = document.createElement("span");
       left.className = "hint-trigger-left";
-      left.innerHTML = (opened ? CHECK_ICON : unlocked ? KEY_ICON : LOCK_ICON) + "<span>" + hint.label + "</span>";
+      left.innerHTML = (opened ? CHECK_ICON : KEY_ICON) + "<span>" + hint.label + "</span>";
 
       const status = document.createElement("span");
       status.className = "hint-status";
-      status.textContent = opened ? "🔊 Слушать" : unlocked ? "Нажмите" : "Закрыто";
+      status.textContent = opened ? "🔊 Слушать" : "Открыть →";
 
       btn.appendChild(left);
       btn.appendChild(status);
@@ -1181,8 +1136,7 @@
           if (clip) playHintVoice(clip);
           return;
         }
-        startBgIfAllowed();
-        openRoastDialog(idx, hint);
+        revealHint(idx);
       });
       hintsContainer.appendChild(btn);
 
@@ -1200,56 +1154,11 @@
     });
   }
 
-  function renderRoastStep() {
-    if (pendingHintIdx === null) return;
-    const hint = data.hints[pendingHintIdx];
-    const steps = getHintSteps(pendingHintIdx, hint);
-    const step = steps[pendingStepIdx] || steps[0];
-    if (roastSticker) {
-      roastSticker.src = step.sticker;
-      roastSticker.alt = "Персонаж переспрашивает";
-    }
-    if (roastTitle) {
-      roastTitle.textContent = step.title + " (" + (pendingStepIdx + 1) + "/" + steps.length + ")";
-    }
-    if (roastText) roastText.textContent = step.text;
-    if (roastCancel) roastCancel.textContent = step.cancel || "Подумаем ещё";
-    if (roastConfirm) roastConfirm.textContent = step.confirm || "Открыть";
-    if (step.audio) {
-      playHintVoice(step.audio);
-    } else {
-      stopHintVoice();
-      playSfx(data.hintSfx || "../../audio/sfx-terminal-beep.mp3", true);
-    }
-  }
-
-  function openRoastDialog(idx, hint) {
-    pendingHintIdx = idx;
-    pendingStepIdx = 0;
-    renderRoastStep();
-    if (roastDialog && typeof roastDialog.showModal === "function") {
-      if (!roastDialog.open) roastDialog.showModal();
-    } else if (window.confirm(getHintSteps(idx, hint)[0].text)) {
-      confirmHintOpen();
-    }
-  }
-
-  function confirmHintOpen() {
-    if (pendingHintIdx === null) return;
-    const idx = pendingHintIdx;
-    const steps = getHintSteps(idx, data.hints[idx]);
-    if (pendingStepIdx < steps.length - 1) {
-      pendingStepIdx += 1;
-      renderRoastStep();
-      return;
-    }
-    pendingHintIdx = null;
-    pendingStepIdx = 0;
+  function revealHint(idx) {
     if (state.hintsOpened.indexOf(idx) === -1) {
       state.hintsOpened.push(idx);
       saveState();
     }
-    if (roastDialog && roastDialog.open) roastDialog.close();
     const hintClip = resolveHintAudio(idx, data.hints[idx]);
     if (hintClip) {
       playHintVoice(hintClip);
@@ -1261,26 +1170,6 @@
       setMascot(data.hints[idx].revealSticker, "");
     }
     renderHints();
-  }
-
-  if (roastCancel && roastDialog) {
-    roastCancel.addEventListener("click", function () {
-      pendingHintIdx = null;
-      pendingStepIdx = 0;
-      stopHintVoice();
-      roastDialog.close();
-    });
-  }
-  if (roastConfirm) roastConfirm.addEventListener("click", confirmHintOpen);
-  if (roastDialog) {
-    roastDialog.addEventListener("click", function (e) {
-      if (e.target === roastDialog) {
-        pendingHintIdx = null;
-        pendingStepIdx = 0;
-        stopHintVoice();
-        roastDialog.close();
-      }
-    });
   }
 
   renderHints();
