@@ -19,7 +19,7 @@
   const STORAGE_TESTER_ROUTES = "moroz_tester_routes";
 
   const BG_NORMAL_VOL = 0.82;
-  const BG_DUCKED_VOL = 0.18;
+  const BG_DUCKED_VOL = data.id === "point-6" ? 0.16 : 0.26;
   const BG_OFF_VOL = 0.0;
   const VOICE_VOL = 1.0;
 
