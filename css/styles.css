@@ -1735,6 +1735,168 @@ body.has-tester-bar .first-screen {
   color: var(--ink-soft);
 }
 
+/* Финальный архив: весь сюжет открывается по одному этапу */
+.story-archive-dialog {
+  width: min(96vw, 600px);
+  height: min(94dvh, 900px);
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.story-archive-dialog::backdrop {
+  background: rgba(12, 9, 8, 0.82);
+  backdrop-filter: blur(5px);
+}
+
+.story-archive-shell {
+  height: 100%;
+  overflow-y: auto;
+  padding: 0 14px 18px;
+}
+
+.story-archive-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 -14px;
+  padding: 15px 14px 12px;
+  background: var(--cream);
+  border-bottom: 1.5px solid var(--parchment);
+}
+
+.story-archive-header h2 {
+  margin: 3px 0 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.story-archive-close {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--parchment);
+  color: var(--ink);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.story-archive-lead {
+  margin: 12px 0;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.story-archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.story-archive-stage {
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper-warm);
+  overflow: hidden;
+}
+
+.story-archive-stage summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 9px 10px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.story-archive-stage summary::-webkit-details-marker {
+  display: none;
+}
+
+.story-archive-chevron {
+  margin-left: auto;
+  color: var(--red-deep);
+  font-size: 18px;
+}
+
+.story-archive-stage[open] .story-archive-chevron {
+  transform: rotate(180deg);
+}
+
+.story-archive-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 12px 14px;
+}
+
+.story-archive-scene {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--winter-night);
+}
+
+.story-archive-scene > img:first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+.story-archive-scene .story-archive-mascot {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 7px 10px rgba(0, 0, 0, 0.55));
+}
+
+.story-archive-content h3 {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 14px;
+}
+
+.story-archive-content audio {
+  width: 100%;
+}
+
+.story-archive-transcript {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.story-archive-transcript p {
+  margin: 0 0 8px;
+}
+
+.story-archive-transcript strong {
+  color: var(--red-deep);
+}
+
 /* Футер и нейтральные карточки */
 .dispatch-card {
   background: var(--surface);

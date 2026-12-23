@@ -78,6 +78,7 @@
   let webAudioReady = false;
   let duckDepth = 0;
   let bgFadeTimer = null;
+  let archiveOpen = false;
 
   // Аудио-элементы
   const bgAudio = data.bgAudio ? new Audio(data.bgAudio) : null;
@@ -196,7 +197,7 @@
   }
 
   function startBgIfAllowed() {
-    if (!bgAudio || !musicEnabled) return;
+    if (!bgAudio || !musicEnabled || archiveOpen) return;
     ensureAudioContext();
     if (bgAudio.paused) {
       applyBgVolume(0.28);
@@ -587,6 +588,18 @@
     }
     setVoiceUi(false, false);
   }
+
+  window.addEventListener("moroz:archive-open", function () {
+    archiveOpen = true;
+    stopVoice();
+    stopBonus();
+    stopHintVoice();
+    if (bgAudio && !bgAudio.paused) bgAudio.pause();
+  });
+  window.addEventListener("moroz:archive-close", function () {
+    archiveOpen = false;
+    startBgIfAllowed();
+  });
 
   // Запуск основного голосового трека в 1 касание (+ фоновая музыка с ducking)
   function startVoicePlayback(fromGesture) {
