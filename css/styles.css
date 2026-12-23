@@ -1115,7 +1115,7 @@ body.subtitles-off .live-subtitle {
 /* Подсказки */
 .hints-list {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -1131,6 +1131,16 @@ body.subtitles-off .live-subtitle {
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
+}
+
+.hint-trigger--opened {
+  width: auto;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-width: 1px;
+  background: var(--surface-alt);
+  color: var(--surface-ink);
+  font-size: 13px;
 }
 
 .task-details {

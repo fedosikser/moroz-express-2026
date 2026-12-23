@@ -291,6 +291,7 @@
         <p class="hint-voice-text" id="hintVoiceText"></p>
         <div class="hint-voice-actions">
           <button class="secondary-btn" id="hintVoiceReplay" type="button">🔊 Повторить</button>
+          <button class="primary-btn" id="hintConfirmBtn" type="button" hidden></button>
           <button class="primary-btn" id="hintVoiceClose" type="button" autofocus>Вернуться к поиску</button>
         </div>
       </div>
@@ -306,6 +307,7 @@
   const hintVoiceText = document.getElementById("hintVoiceText");
   const hintVoiceReplay = document.getElementById("hintVoiceReplay");
   const hintVoiceClose = document.getElementById("hintVoiceClose");
+  const hintConfirmBtn = document.getElementById("hintConfirmBtn");
   if (riddlePanel && Array.isArray(data.hints) && data.hints.length) {
     riddlePanel.hidden = !state.riddleVisited;
   }
@@ -1183,12 +1185,91 @@
     return "../../audio/hints/hint-" + prefix + "-" + suffix + ".mp3";
   }
 
+  const HINT_CONFIRM_STEPS = [
+    [
+      {
+        title: "Точно уверены?",
+        sticker: "../../img/stickers/santa-09-skeptical.webp",
+        audio: "../../audio/hints/tease-hint1-a.mp3",
+        text: "Точно уверены? Вроде ещё не замёрзли, можно подумать минутку.",
+        cancel: "Подумаем ещё",
+        confirm: "Всё равно хочу",
+      },
+      {
+        title: "Последний намёк!",
+        sticker: "../../img/stickers/santa-05-phone-think.webp",
+        audio: "../../audio/hints/tease-hint1-b.mp3",
+        text: "Эй, стажёры, связь и так еле ловит. Ещё разок оглядитесь по сторонам… Ладно, открываю первый намёк?",
+        cancel: "Не надо, сам!",
+        confirm: "Да, открывай",
+      },
+    ],
+    [
+      {
+        title: "Сдаваться рано!",
+        sticker: "../../img/stickers/santa-09-skeptical.webp",
+        audio: "../../audio/hints/tease-hint2-a.mp3",
+        text: "Ого, сдаваться рано! Точно нужна вторая подсказка?",
+        cancel: "Держимся",
+        confirm: "Нужна!",
+      },
+      {
+        title: "Записываю в блокнот!",
+        sticker: "../../img/stickers/santa-10-notepad.webp",
+        audio: "../../audio/hints/tease-hint2-b.mp3",
+        text: "Мороз Экспресс записывает в блокнот: «чуть не сдались на ровном месте». Ну вы даёте, олени и то быстрее находят. Точно показать?",
+        cancel: "Упс, сами найдём",
+        confirm: "Показывай",
+      },
+    ],
+    [
+      {
+        title: "Тайна исчезнет!",
+        sticker: "../../img/stickers/santa-07-attention.webp",
+        audio: "../../audio/hints/tease-answer-a.mp3",
+        text: "Последний шанс блеснуть дедукцией. Если нажмёте, тайна исчезнет. Точно смотрим?",
+        cancel: "Не жму!",
+        confirm: "Смотрим",
+      },
+      {
+        title: "Официально сдаёмся?",
+        sticker: "../../img/stickers/santa-11-sigh-shrug.webp",
+        audio: "../../audio/hints/tease-answer-b.mp3",
+        text: "Ну всё, сдаёмся официально. Директор Дед Мороз грустно вздыхает… Вы точно уверены?",
+        cancel: "Передумали",
+        confirm: "Точно-точно",
+      },
+    ],
+  ];
+
   let activeHintIdx = null;
+  let confirmStep = null;
+  let returnHintIdx = null;
+
+  function showHintConfirmation(idx, step) {
+    activeHintIdx = idx;
+    confirmStep = step;
+    const steps = HINT_CONFIRM_STEPS[idx] || HINT_CONFIRM_STEPS[0];
+    const prompt = steps[step];
+    hintVoiceMascot.hidden = false;
+    hintVoiceMascot.src = prompt.sticker;
+    hintVoiceSpeaker.hidden = true;
+    hintVoiceTitle.textContent = prompt.title;
+    hintVoiceText.textContent = prompt.text;
+    hintVoiceReplay.hidden = true;
+    hintConfirmBtn.hidden = false;
+    hintConfirmBtn.textContent = prompt.confirm;
+    hintVoiceClose.textContent = prompt.cancel;
+    hintVoiceClose.className = "secondary-btn";
+    if (!hintVoiceDialog.open) hintVoiceDialog.showModal();
+    hintVoiceClose.focus();
+    playHintVoice(prompt.audio);
+  }
 
   function showHintDialog(idx) {
-    if (!hintVoiceDialog || !data.hints || !data.hints[idx]) return false;
     const hint = data.hints[idx];
     activeHintIdx = idx;
+    confirmStep = null;
     const sticker = hint.revealSticker || data.hintSticker || hintDefaultSticker;
     hintVoiceMascot.hidden = !sticker;
     if (sticker) hintVoiceMascot.src = sticker;
@@ -1198,53 +1279,83 @@
     hintVoiceText.textContent = hint.text;
     const clip = resolveHintAudio(idx, hint);
     hintVoiceReplay.hidden = !clip;
+    hintConfirmBtn.hidden = true;
+    hintVoiceClose.textContent = "Вернуться к поиску";
+    hintVoiceClose.className = "primary-btn";
     if (!hintVoiceDialog.open) hintVoiceDialog.showModal();
+    hintVoiceClose.focus();
     if (clip) playHintVoice(clip);
-    else playSfx(data.hintSfx || "../../audio/sfx-terminal-beep.mp3", true);
-    return true;
+    else {
+      stopHintVoice();
+      playSfx(data.hintSfx || "../../audio/sfx-terminal-beep.mp3", true);
+    }
   }
 
-  if (hintVoiceReplay) {
+  if (hintVoiceDialog) {
+    hintConfirmBtn.addEventListener("click", function () {
+      if (confirmStep === null) return;
+      if (confirmStep === 0) {
+        showHintConfirmation(activeHintIdx, 1);
+        return;
+      }
+      const idx = activeHintIdx;
+      if (!state.hintsOpened.includes(idx)) {
+        state.hintsOpened.push(idx);
+        saveState();
+      }
+      showHintDialog(idx);
+      returnHintIdx = data.hints.findIndex(function (_, candidate) {
+        return !state.hintsOpened.includes(candidate);
+      });
+      if (returnHintIdx === -1) returnHintIdx = idx;
+    });
+
     hintVoiceReplay.addEventListener("click", function () {
-      if (activeHintIdx === null) return;
+      if (activeHintIdx === null || confirmStep !== null) return;
       const clip = resolveHintAudio(activeHintIdx, data.hints[activeHintIdx]);
       if (clip) playHintVoice(clip);
     });
-  }
-  if (hintVoiceClose && hintVoiceDialog) {
+
     hintVoiceClose.addEventListener("click", function () {
       hintVoiceDialog.close();
     });
-  }
-  if (hintVoiceDialog) {
+
     hintVoiceDialog.addEventListener("close", function () {
       stopHintVoice();
       activeHintIdx = null;
+      confirmStep = null;
       renderHints();
-      const nextTrigger = hintsContainer.querySelector(".hint-trigger");
-      if (nextTrigger) nextTrigger.focus({ preventScroll: true });
+      const trigger = hintsContainer.querySelector('[data-hint-index="' + returnHintIdx + '"]');
+      if (trigger) trigger.focus({ preventScroll: true });
+      returnHintIdx = null;
     });
   }
 
-  // Следующая подсказка появляется после закрытия текущей.
+  // Открытые подсказки доступны для перечитывания. Вперёд ведёт одна кнопка.
   function renderHints() {
     if (!hintVoiceDialog) return;
     const nextIdx = data.hints.findIndex(function (_, idx) {
       return !state.hintsOpened.includes(idx);
     });
-    const finalIdx = data.hints.length - 1;
-    const idx = nextIdx === -1 ? finalIdx : nextIdx;
+    const buttons = [];
+    data.hints.forEach(function (hint, idx) {
+      const opened = state.hintsOpened.includes(idx);
+      if (!opened && idx !== nextIdx) return;
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "hint-trigger";
-    btn.textContent = data.hints[idx].label;
-    btn.addEventListener("click", function () {
-      if (!showHintDialog(idx) || state.hintsOpened.includes(idx)) return;
-      state.hintsOpened.push(idx);
-      saveState();
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = opened ? "hint-trigger hint-trigger--opened" : "hint-trigger";
+      btn.dataset.hintIndex = String(idx);
+      btn.textContent = hint.label;
+      if (opened) btn.setAttribute("aria-label", hint.label + " — перечитать");
+      btn.addEventListener("click", function () {
+        returnHintIdx = idx;
+        if (opened) showHintDialog(idx);
+        else showHintConfirmation(idx, 0);
+      });
+      buttons.push(btn);
     });
-    hintsContainer.replaceChildren(btn);
+    hintsContainer.replaceChildren(...buttons);
   }
 
   renderHints();
