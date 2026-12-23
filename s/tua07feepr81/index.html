@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=PT+Sans:wght@400;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20261223-7" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20261223-12" />
   <style>
     .tester-status-pill {
       display: inline-flex;
@@ -109,6 +109,7 @@
       <div class="tester-tools">
         <button class="secondary-btn" id="testChimeBtn" type="button">Тест звука (дзынь)</button>
         <button class="secondary-btn" id="resetProgressBtn" type="button">Сбросить подсказки</button>
+        <button class="secondary-btn" id="toggleSubtitlesBtn" type="button">Субтитры: выкл</button>
       </div>
       <p id="toolMsg" style="margin:0;font-size:12.5px;color:var(--ink-soft);" hidden></p>
     </article>
@@ -154,12 +155,14 @@
       var toggleBtn = document.getElementById("toggleTesterBtn");
       var listEl = document.getElementById("stageLinks");
       var msgEl = document.getElementById("toolMsg");
+      var subtitlesBtn = document.getElementById("toggleSubtitlesBtn");
 
       function renderStatus() {
         var on = isTesterOn();
         pill.textContent = on ? "✓ Режим теста ВКЛЮЧЁН" : "Режим теста ВЫКЛЮЧЕН";
         pill.classList.toggle("is-off", !on);
         toggleBtn.textContent = on ? "Выключить" : "Включить снова";
+        subtitlesBtn.textContent = "Субтитры: " + (localStorage.getItem("moroz_live_subtitles_on") === "1" ? "вкл" : "выкл");
       }
 
       STAGES.forEach(function (s, idx) {
@@ -172,6 +175,12 @@
 
       toggleBtn.addEventListener("click", function () {
         activateTester(!isTesterOn());
+      });
+
+      subtitlesBtn.addEventListener("click", function () {
+        var on = localStorage.getItem("moroz_live_subtitles_on") === "1";
+        localStorage.setItem("moroz_live_subtitles_on", on ? "0" : "1");
+        renderStatus();
       });
 
       document.getElementById("testChimeBtn").addEventListener("click", function () {

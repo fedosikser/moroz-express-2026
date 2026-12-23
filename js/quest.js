@@ -17,6 +17,7 @@
   const STORAGE_SOUNDCHECK = "moroz_sound_checked";
   const STORAGE_TESTER = "moroz_tester_mode";
   const STORAGE_TESTER_ROUTES = "moroz_tester_routes";
+  const STORAGE_SUBTITLES = "moroz_live_subtitles_on";
 
   const BG_NORMAL_VOL = 0.82;
   const BG_DUCKED_VOL = data.id === "point-6" ? 0.16 : 0.26;
@@ -28,6 +29,18 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const params = new URLSearchParams(window.location.search);
+  // Субтитры временно скрыты; ?subtitles=1/0 сохраняет выбор для всех этапов.
+  let showLiveSubtitles = false;
+  try {
+    const requested = params.get("subtitles");
+    if (requested === "1" || requested === "0") {
+      localStorage.setItem(STORAGE_SUBTITLES, requested);
+    }
+    showLiveSubtitles = localStorage.getItem(STORAGE_SUBTITLES) === "1";
+  } catch (_) {
+    showLiveSubtitles = params.get("subtitles") === "1";
+  }
+  document.body.classList.toggle("subtitles-off", !showLiveSubtitles);
   if (params.get("reset") === "1") {
     try {
       localStorage.removeItem(STORAGE_STATE);
@@ -100,7 +113,7 @@
       track.label = "Русский";
       track.srclang = "ru";
       track.src = data.subtitlesVtt;
-      track.default = true;
+      track.default = showLiveSubtitles;
       voiceAudio.appendChild(track);
     }
   }
@@ -726,7 +739,9 @@
     }
     if (active && active.mood) {
       const img = resolveMoodSticker(active.speaker, active.mood);
-      if (img) setMascot(img, active.speaker || "", active.mood);
+      if (img && !getVisualCutaway(currentTime)) {
+        setMascot(img, active.speaker || "", active.mood);
+      }
       if (active.speaker === "Эльф-диспетчер" || active.speaker === "Стажёр Кузьма") {
         const spId = active.speaker === "Эльф-диспетчер" ? "dispatcher" : "kuzma";
         speakerBtns.forEach(function (btn) {
@@ -736,15 +751,20 @@
     }
   }
 
+  function getVisualCutaway(currentTime) {
+    if (!Array.isArray(data.visualCutaways)) return null;
+    return data.visualCutaways.find(function (item) {
+      return currentTime >= item.start && currentTime < item.end;
+    }) || null;
+  }
+
   function updateVisualCutaway(currentTime) {
     if (!mascotImg || !Array.isArray(data.visualCutaways)) return;
-    const cutaway = data.visualCutaways.find(function (item) {
-      return currentTime >= item.start && currentTime < item.end;
-    });
+    const cutaway = getVisualCutaway(currentTime);
     if (cutaway) {
       setMascot(cutaway.img, cutaway.alt || "", "cutaway");
     }
-    mascotImg.classList.toggle("is-talking", !voiceAudio.paused && !cutaway);
+    mascotImg.classList.toggle("is-talking", !voiceAudio.paused);
   }
 
   function preloadSubtitlesAndMoods(subData) {

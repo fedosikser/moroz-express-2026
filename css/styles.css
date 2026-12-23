@@ -619,6 +619,11 @@ body.has-tester-bar .first-screen {
   transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
+/* Временный режим без живых субтитров; выбор сохраняется через ?subtitles=1/0. */
+body.subtitles-off .live-subtitle {
+  display: none;
+}
+
 .theme-terminal .live-subtitle {
   background: #0b140f;
   border-color: #498d60;
