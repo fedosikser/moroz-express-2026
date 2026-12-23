@@ -18,7 +18,7 @@
   const STORAGE_TESTER = "moroz_tester_mode";
   const STORAGE_TESTER_ROUTES = "moroz_tester_routes";
 
-  const BG_NORMAL_VOL = 0.24;
+  const BG_NORMAL_VOL = 0.42;
   const BG_DUCKED_VOL = 0.055;
   const BG_OFF_VOL = 0.0;
   const VOICE_VOL = 1.0;
@@ -212,9 +212,9 @@
     applyBgVolume(0.28);
   }
 
-  function duckPop() {
+  function duckPop(fadeSec) {
     duckDepth = Math.max(0, duckDepth - 1);
-    applyBgVolume(0.6);
+    applyBgVolume(fadeSec == null ? 0.6 : fadeSec);
   }
 
   function playSfx(src, force) {
@@ -557,16 +557,16 @@
     if (fromGesture) ensureAudioContext();
     stopHintVoice();
     stopBonus();
+    if (!voiceDuckActive) {
+      voiceDuckActive = true;
+      duckPush();
+    }
+    startBgIfAllowed();
     const p = voiceAudio.play();
     if (p && typeof p.then === "function") {
       return p
         .then(function () {
           ensureAudioContext();
-          if (!voiceDuckActive) {
-            voiceDuckActive = true;
-            duckPush();
-          }
-          startBgIfAllowed();
           setVoiceUi(true, false);
           if (playerLabel && data.activeLabel) {
             playerLabel.textContent = data.activeLabel;
@@ -617,17 +617,19 @@
       b.className = "chapter-btn";
       b.dataset.chapterId = ch.id;
       b.textContent = ch.id === "task" ? "Сразу к заданию" : ch.label;
+      b.title = "Перейти к этой части аудио";
       b.addEventListener("click", function () {
         if (!voiceAudio) return;
+        const chapterTime = ch.id === "intro" ? 0 : ch.start;
         try {
-          voiceAudio.currentTime = ch.start;
+          voiceAudio.currentTime = chapterTime;
         } catch (_) {}
+        if (curTimeEl) curTimeEl.textContent = fmtTime(chapterTime);
+        if (seekRange) seekRange.value = String(chapterTime);
+        if (subtitlesData) updateSubtitleAndMood(subtitlesData, chapterTime);
         startVoicePlayback(true);
         if (ch.id === "finale" && stampOverlay) {
           stampOverlay.classList.add("is-visible");
-        }
-        if (ch.id === "task" && riddlePanel) {
-          markFoundAndScroll(false);
         }
       });
       chaptersRow.appendChild(b);
@@ -756,7 +758,7 @@
     voiceAudio.addEventListener("ended", function () {
       if (voiceDuckActive) {
         voiceDuckActive = false;
-        duckPop();
+        duckPop(3.2);
       }
       if (stampOverlay && data.stampOnAudioEnd) {
         stampOverlay.classList.add("is-visible");
@@ -927,7 +929,6 @@
         } catch (_) {}
         if (soundCheckDialog.open) soundCheckDialog.close();
         // В ОДИН КЛИК сразу запускаем речь Д. Мороза и приглушённый фон!
-        startBgIfAllowed();
         startVoicePlayback(true);
       });
     }
