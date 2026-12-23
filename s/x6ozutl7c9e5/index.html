@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,700;1,400&family=Rubik:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20261223-4" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20261223-5" />
 </head>
 <body class="theme-radio">
   <div class="scene-bg" style="background-image: url('../../img/bg/scene-00-hall.webp');" aria-hidden="true"></div>
@@ -118,20 +118,30 @@
   <!-- Знакомство с квестом и проверка звука на первом QR-коде -->
   <dialog class="soundcheck-dialog" id="soundCheckDialog" aria-labelledby="scTitle">
     <div class="roast-card soundcheck-card">
-      <img class="roast-sticker" src="../../img/stickers/santa-01-radio.webp" alt="Дед Мороз проверяет связь" />
-      <span class="soundcheck-kicker">ООО «Мороз Экспресс» · Семейный рейс</span>
-      <h2 class="roast-title" id="scTitle">Вся семья на связи?</h2>
-      <p class="roast-text">Вас ждёт новогодний квест для всей семьи: ищите посылки, слушайте героев и разгадывайте задания на смекалку. Приключение может занять до получаса.</p>
-      <p class="soundcheck-note">Сначала проверим звук. Прибавьте громкость и нажмите на музыку. Если её не слышно, проверьте беззвучный режим телефона.</p>
-      <div class="soundcheck-actions">
-        <button class="soundcheck-test-btn" id="soundCheckTestBtn" type="button" aria-pressed="false">
-          ♫ Включить музыку для проверки
+      <section class="soundcheck-step soundcheck-intro" id="soundCheckIntro">
+        <img class="roast-sticker" src="../../img/stickers/santa-01-radio.webp" alt="Дед Мороз приглашает семью на квест" />
+        <span class="soundcheck-kicker">ООО «Мороз Экспресс» · Семейный рейс</span>
+        <h2 class="roast-title" id="scTitle">Вся семья на связи?</h2>
+        <p class="roast-text">Дед Мороз приглашает вас в новогодний квест. Ищите посылки всей семьёй, слушайте героев и разгадывайте задания на смекалку. Приключение может занять до получаса.</p>
+        <button class="primary-btn soundcheck-start-btn" id="soundCheckIntroBtn" type="button">
+          <span>Начать квест →</span>
         </button>
-        <p class="soundcheck-status" id="soundCheckStatus" role="status" aria-live="polite">Музыка начнётся после нажатия.</p>
-        <button class="primary-btn soundcheck-start-btn" id="soundCheckStartBtn" type="button">
-          <span>Слышно! Начать квест →</span>
-        </button>
-      </div>
+      </section>
+      <section class="soundcheck-step soundcheck-audio" id="soundCheckAudioStep" hidden>
+        <img class="roast-sticker" src="../../img/stickers/santa-07-attention.webp" alt="Дед Мороз проверяет связь" />
+        <span class="soundcheck-kicker">Перед выходом в эфир</span>
+        <h2 class="roast-title" id="scSoundTitle">Проверим звук</h2>
+        <p class="roast-text">В квесте будут голоса героев и музыка. Прибавьте громкость, включите песню и проверьте, слышно ли её.</p>
+        <div class="soundcheck-actions">
+          <button class="soundcheck-test-btn" id="soundCheckTestBtn" type="button" aria-pressed="false">
+            ♫ Включить музыку
+          </button>
+          <p class="soundcheck-status" id="soundCheckStatus" role="status" aria-live="polite">Если тишина, проверьте беззвучный режим телефона.</p>
+          <button class="primary-btn soundcheck-start-btn" id="soundCheckStartBtn" type="button" disabled>
+            <span>Слышно! Включить рацию →</span>
+          </button>
+        </div>
+      </section>
     </div>
   </dialog>
 
@@ -182,6 +192,6 @@
       ]
     };
   </script>
-  <script src="../../js/quest.js?v=20261223-4"></script>
+  <script src="../../js/quest.js?v=20261223-5"></script>
 </body>
 </html>

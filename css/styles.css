@@ -1388,9 +1388,38 @@ body.has-tester-bar .first-screen {
   overflow-y: auto;
 }
 
+.soundcheck-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.soundcheck-step[hidden] {
+  display: none;
+}
+
+.soundcheck-intro .roast-title {
+  font-size: 23px;
+}
+
+.soundcheck-intro .roast-text {
+  font-size: 15px;
+}
+
+.soundcheck-intro .soundcheck-start-btn {
+  margin-top: 6px;
+}
+
 .soundcheck-card .roast-sticker {
   width: 96px;
   height: 96px;
+}
+
+.soundcheck-card .soundcheck-intro .roast-sticker {
+  width: 132px;
+  height: 132px;
 }
 
 .soundcheck-kicker {
@@ -1447,6 +1476,12 @@ body.has-tester-bar .first-screen {
   border-color: var(--ink) !important;
   min-height: 50px;
   font-size: 15.5px;
+}
+
+.soundcheck-start-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 /* ПАНЕЛЬ РЕЖИМА ТЕСТИРОВЩИКА (показывается только если включён moroz_tester_mode) */

@@ -302,6 +302,9 @@
   }
 
   const soundCheckDialog = document.getElementById("soundCheckDialog");
+  const soundCheckIntro = document.getElementById("soundCheckIntro");
+  const soundCheckIntroBtn = document.getElementById("soundCheckIntroBtn");
+  const soundCheckAudioStep = document.getElementById("soundCheckAudioStep");
   const soundCheckTestBtn = document.getElementById("soundCheckTestBtn");
   const soundCheckStartBtn = document.getElementById("soundCheckStartBtn");
   const soundCheckStatus = document.getElementById("soundCheckStatus");
@@ -900,7 +903,7 @@
     });
   }
 
-  // ПРОВЕРКА ЗВУКА НА САМОМ ПЕРВОМ QR-КОДЕ (Старт) + автозапуск на остальных точках
+  // ПРИВЕТСТВИЕ И ПРОВЕРКА ЗВУКА НА ПЕРВОМ QR-КОДЕ
   if (data.requireSoundCheck && soundCheckDialog && params.get("skipcheck") !== "1") {
     const soundCheckMusic = data.soundCheckAudio ? new Audio(data.soundCheckAudio) : null;
     if (soundCheckMusic) {
@@ -914,6 +917,14 @@
     soundCheckDialog.addEventListener("cancel", function (event) {
       event.preventDefault();
     });
+    if (soundCheckIntroBtn && soundCheckIntro && soundCheckAudioStep) {
+      soundCheckIntroBtn.addEventListener("click", function () {
+        soundCheckIntro.hidden = true;
+        soundCheckAudioStep.hidden = false;
+        soundCheckDialog.setAttribute("aria-labelledby", "scSoundTitle");
+        if (soundCheckTestBtn) soundCheckTestBtn.focus();
+      });
+    }
     if (soundCheckTestBtn) {
       soundCheckTestBtn.addEventListener("click", function () {
         if (!soundCheckMusic) return;
@@ -928,6 +939,7 @@
         const playback = soundCheckMusic.play();
         if (playback && typeof playback.then === "function") {
           playback.then(function () {
+            if (soundCheckStartBtn) soundCheckStartBtn.disabled = false;
             soundCheckTestBtn.classList.add("is-tested");
             soundCheckTestBtn.textContent = "❚❚ Пауза · музыка играет";
             soundCheckTestBtn.setAttribute("aria-pressed", "true");
