@@ -278,6 +278,7 @@
   const soundCheckDialog = document.getElementById("soundCheckDialog");
   const soundCheckTestBtn = document.getElementById("soundCheckTestBtn");
   const soundCheckStartBtn = document.getElementById("soundCheckStartBtn");
+  const soundCheckStatus = document.getElementById("soundCheckStatus");
 
   const speakerBtns = Array.from(document.querySelectorAll(".speaker-chip"));
   const terminalRiddleEl = document.getElementById("terminalRiddleLog");
@@ -873,24 +874,60 @@
 
   // ПРОВЕРКА ЗВУКА НА САМОМ ПЕРВОМ QR-КОДЕ (Старт) + автозапуск на остальных точках
   if (data.requireSoundCheck && soundCheckDialog && params.get("skipcheck") !== "1") {
+    const soundCheckMusic = data.soundCheckAudio ? new Audio(data.soundCheckAudio) : null;
+    if (soundCheckMusic) {
+      soundCheckMusic.preload = "auto";
+      soundCheckMusic.setAttribute("playsinline", "");
+      soundCheckMusic.volume = 0.7;
+    }
     if (typeof soundCheckDialog.showModal === "function") {
       soundCheckDialog.showModal();
     }
+    soundCheckDialog.addEventListener("cancel", function (event) {
+      event.preventDefault();
+    });
     if (soundCheckTestBtn) {
       soundCheckTestBtn.addEventListener("click", function () {
-        ensureAudioContext();
-        playSfx("../../audio/sfx-found-chime.mp3", true);
-        soundCheckTestBtn.classList.add("is-tested");
-        soundCheckTestBtn.textContent = "✓ Сигнал прошёл! Слышно? (нажмите ещё раз)";
+        if (!soundCheckMusic) return;
+        if (!soundCheckMusic.paused) {
+          soundCheckMusic.pause();
+          soundCheckTestBtn.textContent = "♫ Слушать ещё раз";
+          soundCheckTestBtn.setAttribute("aria-pressed", "false");
+          if (soundCheckStatus) soundCheckStatus.textContent = "Музыка на паузе. Можно включить снова.";
+          return;
+        }
+        if (soundCheckMusic.ended) soundCheckMusic.currentTime = 0;
+        const playback = soundCheckMusic.play();
+        if (playback && typeof playback.then === "function") {
+          playback.then(function () {
+            soundCheckTestBtn.classList.add("is-tested");
+            soundCheckTestBtn.textContent = "❚❚ Пауза · музыка играет";
+            soundCheckTestBtn.setAttribute("aria-pressed", "true");
+            if (soundCheckStatus) soundCheckStatus.textContent = "Слышно музыку? Можно начинать квест.";
+          }).catch(function () {
+            if (soundCheckStatus) soundCheckStatus.textContent = "Музыка не запустилась. Проверьте громкость и нажмите ещё раз.";
+          });
+        }
+      });
+    }
+    if (soundCheckMusic) {
+      soundCheckMusic.addEventListener("ended", function () {
+        soundCheckTestBtn.textContent = "♫ Слушать ещё раз";
+        soundCheckTestBtn.setAttribute("aria-pressed", "false");
       });
     }
     if (soundCheckStartBtn) {
       soundCheckStartBtn.addEventListener("click", function () {
+        if (soundCheckMusic) {
+          soundCheckMusic.pause();
+          soundCheckMusic.currentTime = 0;
+        }
         try {
           localStorage.setItem(STORAGE_SOUNDCHECK, "1");
         } catch (_) {}
         if (soundCheckDialog.open) soundCheckDialog.close();
         // В ОДИН КЛИК сразу запускаем речь Д. Мороза и приглушённый фон!
+        startBgIfAllowed();
         startVoicePlayback(true);
       });
     }

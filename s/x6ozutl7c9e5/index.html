@@ -115,20 +115,21 @@
     </footer>
   </main>
 
-  <!-- Обязательная проверка и разблокировка звука на первом QR-коде -->
+  <!-- Знакомство с квестом и проверка звука на первом QR-коде -->
   <dialog class="soundcheck-dialog" id="soundCheckDialog" aria-labelledby="scTitle">
-    <div class="roast-card">
+    <div class="roast-card soundcheck-card">
       <img class="roast-sticker" src="../../img/stickers/santa-01-radio.webp" alt="Дед Мороз проверяет связь" />
-      <h2 class="roast-title" id="scTitle">Проверка связи «Мороз-1»</h2>
-      <p class="roast-text">
-        Квест идёт с голосовой озвучкой и музыкой. Прибавьте громкость на телефоне и отключите беззвучный режим (рычажок сбоку).
-      </p>
+      <span class="soundcheck-kicker">ООО «Мороз Экспресс» · Семейный рейс</span>
+      <h2 class="roast-title" id="scTitle">Вся семья на связи?</h2>
+      <p class="roast-text">Вас ждёт новогодний квест для всей семьи: ищите посылки, слушайте героев и разгадывайте задания на смекалку. Приключение может занять до получаса.</p>
+      <p class="soundcheck-note">Сначала проверим звук. Прибавьте громкость и нажмите на музыку. Если её не слышно, проверьте беззвучный режим телефона.</p>
       <div class="soundcheck-actions">
-        <button class="soundcheck-test-btn" id="soundCheckTestBtn" type="button">
-          Проверить звук (дзынь!)
+        <button class="soundcheck-test-btn" id="soundCheckTestBtn" type="button" aria-pressed="false">
+          ♫ Включить музыку для проверки
         </button>
+        <p class="soundcheck-status" id="soundCheckStatus" role="status" aria-live="polite">Музыка начнётся после нажатия.</p>
         <button class="primary-btn soundcheck-start-btn" id="soundCheckStartBtn" type="button">
-          <span>Слышно! Включить эфир →</span>
+          <span>Слышно! Начать квест →</span>
         </button>
       </div>
     </div>
@@ -150,6 +151,7 @@
     window.STATION_DATA = {
       id: "start",
       requireSoundCheck: true,
+      soundCheckAudio: "../../audio/bg-winter-music.mp3",
       particles: "spark",
       activeLabel: "В эфире Д. Мороз",
       voiceAudio: "../../audio/00-start-radio.mp3",

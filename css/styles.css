@@ -1344,6 +1344,44 @@ body.has-tester-bar .first-screen {
   width: 100%;
 }
 
+.soundcheck-card {
+  max-height: min(94dvh, 760px);
+  overflow-y: auto;
+}
+
+.soundcheck-card .roast-sticker {
+  width: 96px;
+  height: 96px;
+}
+
+.soundcheck-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.soundcheck-note {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--sage-deep);
+  border-radius: 10px;
+  background: #e8eddd;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.soundcheck-status {
+  min-height: 16px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
 .soundcheck-test-btn {
   width: 100%;
   min-height: 42px;
