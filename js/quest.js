@@ -267,6 +267,14 @@
   const riddlePanel = document.getElementById("riddlePanel");
   const celebrationBanner = document.getElementById("celebrationBanner");
   const hintsContainer = document.getElementById("hintsContainer");
+  const hintVoiceDialog = document.getElementById("hintVoiceDialog");
+  const hintVoiceMascot = document.getElementById("hintVoiceMascot");
+  const hintVoiceWave = document.getElementById("hintVoiceWave");
+  const hintVoiceSpeaker = document.getElementById("hintVoiceSpeaker");
+  const hintVoiceTitle = document.getElementById("hintVoiceTitle");
+  const hintVoiceText = document.getElementById("hintVoiceText");
+  const hintVoiceReplay = document.getElementById("hintVoiceReplay");
+  const hintVoiceClose = document.getElementById("hintVoiceClose");
   let taskDetails = null;
 
   if (riddlePanel && hintsContainer && Array.isArray(data.hints) && data.hints.length) {
@@ -523,6 +531,8 @@
       hintVoiceDuckActive = false;
       duckPop();
     }
+    if (hintVoiceMascot) hintVoiceMascot.classList.remove("is-talking");
+    if (hintVoiceWave) hintVoiceWave.classList.remove("is-on");
   }
 
   function playHintVoice(src) {
@@ -540,6 +550,8 @@
     hintVoiceDuckActive = true;
     duckPush();
     const release = function () {
+      if (hintVoiceMascot) hintVoiceMascot.classList.remove("is-talking");
+      if (hintVoiceWave) hintVoiceWave.classList.remove("is-on");
       if (hintVoiceAudio === a) {
         hintVoiceAudio = null;
       }
@@ -551,8 +563,13 @@
     a.onended = release;
     a.onerror = release;
     const p = a.play();
-    if (p && typeof p.catch === "function") {
-      p.catch(function () {
+    if (p && typeof p.then === "function") {
+      p.then(function () {
+        if (hintVoiceDialog && hintVoiceDialog.open) {
+          if (hintVoiceMascot) hintVoiceMascot.classList.add("is-talking");
+          if (hintVoiceWave) hintVoiceWave.classList.add("is-on");
+        }
+      }).catch(function () {
         release();
       });
     }
@@ -1112,6 +1129,44 @@
     return "../../audio/hints/hint-" + prefix + "-" + suffix + ".mp3";
   }
 
+  let activeHintIdx = null;
+
+  function showHintDialog(idx) {
+    if (!hintVoiceDialog || !data.hints || !data.hints[idx]) return false;
+    const hint = data.hints[idx];
+    activeHintIdx = idx;
+    if (hintVoiceMascot && hint.revealSticker) {
+      hintVoiceMascot.src = hint.revealSticker;
+      hintVoiceMascot.alt = hint.speaker || "Герой подсказывает";
+    }
+    if (hintVoiceSpeaker) hintVoiceSpeaker.textContent = hint.speaker || hint.subtitle || "Подсказка в эфире";
+    if (hintVoiceTitle) hintVoiceTitle.textContent = hint.label;
+    if (hintVoiceText) hintVoiceText.textContent = hint.text;
+    if (!hintVoiceDialog.open) hintVoiceDialog.showModal();
+    const clip = resolveHintAudio(idx, hint);
+    if (clip) playHintVoice(clip);
+    return true;
+  }
+
+  if (hintVoiceReplay) {
+    hintVoiceReplay.addEventListener("click", function () {
+      if (activeHintIdx === null) return;
+      const clip = resolveHintAudio(activeHintIdx, data.hints[activeHintIdx]);
+      if (clip) playHintVoice(clip);
+    });
+  }
+  if (hintVoiceClose && hintVoiceDialog) {
+    hintVoiceClose.addEventListener("click", function () {
+      hintVoiceDialog.close();
+    });
+  }
+  if (hintVoiceDialog) {
+    hintVoiceDialog.addEventListener("close", function () {
+      stopHintVoice();
+      activeHintIdx = null;
+    });
+  }
+
   // Подсказки появляются по одной и открываются сразу.
   const KEY_ICON =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l3 3M14 8l2 2"/></svg>';
@@ -1140,12 +1195,13 @@
 
       const status = document.createElement("span");
       status.className = "hint-status";
-      status.textContent = opened ? "🔊 Слушать" : "Открыть →";
+      status.textContent = opened ? (data.hintPresentation === "dialog" ? "🔊 Послушать" : "🔊 Слушать") : "Открыть →";
 
       btn.appendChild(left);
       btn.appendChild(status);
       btn.addEventListener("click", function () {
         if (opened) {
+          if (data.hintPresentation === "dialog" && showHintDialog(idx)) return;
           const clip = resolveHintAudio(idx, hint);
           if (clip) playHintVoice(clip);
           return;
@@ -1154,7 +1210,7 @@
       });
       hintsContainer.appendChild(btn);
 
-      if (opened) {
+      if (opened && data.hintPresentation !== "dialog") {
         const body = document.createElement("div");
         body.className = "hint-body";
         const strong = document.createElement("strong");
@@ -1174,7 +1230,9 @@
       saveState();
     }
     const hintClip = resolveHintAudio(idx, data.hints[idx]);
-    if (hintClip) {
+    if (data.hintPresentation === "dialog" && showHintDialog(idx)) {
+      // Текст и говорящий персонаж показаны только в окне подсказки.
+    } else if (hintClip) {
       playHintVoice(hintClip);
     } else {
       stopHintVoice();

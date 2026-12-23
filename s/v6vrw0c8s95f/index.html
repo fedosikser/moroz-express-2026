@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,700;1,400&family=Rubik:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20261223-4" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20261223-6" />
 </head>
 <body class="theme-call">
   <div class="scene-bg" style="background-image: url('../../img/bg/scene-01-entry.webp');" aria-hidden="true"></div>
@@ -137,6 +137,20 @@
     </footer>
   </main>
 
+  <dialog class="hint-voice-dialog" id="hintVoiceDialog" aria-labelledby="hintVoiceTitle" aria-describedby="hintVoiceText">
+    <div class="hint-voice-card">
+      <img class="hint-voice-mascot" id="hintVoiceMascot" src="../../img/stickers/dispatcher-01-strict.webp" alt="Эльф-диспетчер" />
+      <span class="wave hint-voice-wave" id="hintVoiceWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="hint-voice-kicker" id="hintVoiceSpeaker">Эльф-диспетчер на связи</span>
+      <h2 class="hint-voice-title" id="hintVoiceTitle">Подсказка 1</h2>
+      <p class="hint-voice-text" id="hintVoiceText"></p>
+      <div class="hint-voice-actions">
+        <button class="secondary-btn" id="hintVoiceReplay" type="button">🔊 Повторить</button>
+        <button class="primary-btn" id="hintVoiceClose" type="button">Вернуться к поиску</button>
+      </div>
+    </div>
+  </dialog>
+
 
   <script>
     window.STATION_DATA = {
@@ -149,6 +163,7 @@
       bgAudio: "../../audio/bg-point1-drive.mp3",
       revealSfx: "../../audio/sfx-found-chime.mp3",
       hintSfx: "../../audio/sfx-phone-ring-cut.mp3",
+      hintPresentation: "dialog",
       stampOnReveal: true,
       bonus: {
         audio: "../../audio/01-lori-thoughts.mp3",
@@ -161,22 +176,28 @@
       hints: [
         {
           label: "Подсказка 1",
-          subtitle: "СМС от диспетчера",
+          subtitle: "Эльф-диспетчер на связи",
+          speaker: "Эльф-диспетчер",
+          revealSticker: "../../img/stickers/dispatcher-03-shout-headset.webp",
           text: "В той комнате всегда тепло, гудят трубы, а на полках стоят запасы на чёрный день — крупы, макароны и кола."
         },
         {
           label: "Подсказка 2",
-          subtitle: "Короткий перезвон Кузьмы",
+          subtitle: "Кузьма на связи",
+          speaker: "Стажёр Кузьма",
+          revealSticker: "../../img/stickers/kuzma-05-whisper.webp",
           text: "Ищите не среди макарон, а у самой громкой помощницы по дому, которая крутится и возвращает одежде чистоту."
         },
         {
           label: "Точный ответ",
-          subtitle: "Расшифровка вызова",
-          text: "Посылка спрятана рядом со стиральной машинкой в котельной (проверьте сбоку или за ней)."
+          subtitle: "Диспетчер: координаты",
+          speaker: "Эльф-диспетчер",
+          revealSticker: "../../img/stickers/dispatcher-05-thumbs-up.webp",
+          text: "Посылка спрятана рядом со стиральной машинкой в котельной. Проверьте сбоку или за ней."
         }
       ]
     };
   </script>
-  <script src="../../js/quest.js?v=20261223-4"></script>
+  <script src="../../js/quest.js?v=20261223-6"></script>
 </body>
 </html>
