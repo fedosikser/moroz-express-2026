@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,700;1,400&family=Rubik:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20261223-12" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20261223-13" />
 </head>
 <body class="theme-call">
   <div class="scene-bg" style="background-image: url('../../img/bg/scene-01-entry.webp');" aria-hidden="true"></div>
@@ -41,8 +41,7 @@
 
       <section class="hero-stage" aria-label="Сцена со звонком эльфов и Лори">
         <div class="mascot-wrap">
-          <img id="mascotImg" class="mascot-img" src="../../img/stickers/dispatcher-01-strict.webp" alt="Эльф-диспетчер на связи" width="300" height="300" />
-          <img id="stampOverlay" class="stamp-overlay" src="../../img/stamp-moroz-express.svg" alt="Штамп Доставлено досрочно" />
+          <img id="mascotImg" class="mascot-img" src="../../img/stickers/kuzma-03-thumbs-up.webp" alt="Эльф-диспетчер на связи" width="300" height="300" />
         </div>
         <div class="stage-overlay-row">
           <button class="stage-lori-chip" id="bonusLoriBtn" type="button" aria-pressed="false">
@@ -50,8 +49,8 @@
             <span>Мысли Лори · 0:17</span>
           </button>
           <div class="speaker-switcher" role="group" aria-label="Персонаж">
-            <button class="speaker-chip is-active" type="button" data-speaker="dispatcher" data-sticker="../../img/stickers/dispatcher-01-strict.webp" data-alt="Эльф-диспетчер">Диспетчер</button>
-            <button class="speaker-chip" type="button" data-speaker="kuzma" data-sticker="../../img/stickers/kuzma-02-guilty-grin.webp" data-alt="Стажёр Кузьма">Кузьма</button>
+            <button class="speaker-chip is-active" type="button" data-speaker="dispatcher" data-sticker="../../img/stickers/kuzma-03-thumbs-up.webp" data-alt="Эльф-диспетчер">Диспетчер</button>
+            <button class="speaker-chip" type="button" data-speaker="kuzma" data-sticker="../../img/stickers/dispatcher-04-suspicious.webp" data-alt="Стажёр Кузьма">Кузьма</button>
           </div>
         </div>
       </section>
@@ -139,7 +138,7 @@
 
   <dialog class="hint-voice-dialog" id="hintVoiceDialog" aria-labelledby="hintVoiceTitle" aria-describedby="hintVoiceText">
     <div class="hint-voice-card">
-      <img class="hint-voice-mascot" id="hintVoiceMascot" src="../../img/stickers/dispatcher-01-strict.webp" alt="Эльф-диспетчер" />
+      <img class="hint-voice-mascot" id="hintVoiceMascot" src="../../img/stickers/kuzma-03-thumbs-up.webp" alt="Эльф-диспетчер" />
       <span class="wave hint-voice-wave" id="hintVoiceWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       <span class="hint-voice-kicker" id="hintVoiceSpeaker">Эльф-диспетчер на связи</span>
       <h2 class="hint-voice-title" id="hintVoiceTitle">Подсказка 1</h2>
@@ -164,7 +163,6 @@
       revealSfx: "../../audio/sfx-found-chime.mp3",
       hintSfx: "../../audio/sfx-phone-ring-cut.mp3",
       hintPresentation: "dialog",
-      stampOnReveal: true,
       bonus: {
         audio: "../../audio/01-lori-thoughts.mp3",
         subtitlesJson: "../../audio/subtitles/01-lori-thoughts.json",
@@ -178,26 +176,26 @@
           label: "Подсказка 1",
           subtitle: "Эльф-диспетчер на связи",
           speaker: "Эльф-диспетчер",
-          revealSticker: "../../img/stickers/dispatcher-03-shout-headset.webp",
+          revealSticker: "../../img/stickers/kuzma-03-thumbs-up.webp",
           text: "В той комнате всегда тепло, гудят трубы, а на полках стоят запасы на чёрный день — крупы, макароны и кола."
         },
         {
           label: "Подсказка 2",
           subtitle: "Кузьма на связи",
           speaker: "Стажёр Кузьма",
-          revealSticker: "../../img/stickers/kuzma-05-whisper.webp",
+          revealSticker: "../../img/stickers/dispatcher-04-suspicious.webp",
           text: "Ищите не среди макарон, а у самой громкой помощницы по дому, которая крутится и возвращает одежде чистоту."
         },
         {
           label: "Точный ответ",
           subtitle: "Диспетчер: координаты",
           speaker: "Эльф-диспетчер",
-          revealSticker: "../../img/stickers/dispatcher-05-thumbs-up.webp",
+          revealSticker: "../../img/stickers/kuzma-03-thumbs-up.webp",
           text: "Посылка спрятана рядом со стиральной машинкой в котельной. Проверьте сбоку или за ней."
         }
       ]
     };
   </script>
-  <script src="../../js/quest.js?v=20261223-12"></script>
+  <script src="../../js/quest.js?v=20261223-13"></script>
 </body>
 </html>

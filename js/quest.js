@@ -257,7 +257,6 @@
 
   // DOM элементы
   const mascotImg = document.getElementById("mascotImg");
-  const stampOverlay = document.getElementById("stampOverlay");
   const musicBtn = document.getElementById("musicBtn");
   const musicLabel = document.getElementById("musicLabel");
   const particlesLayer = document.getElementById("particlesLayer");
@@ -391,17 +390,17 @@
 
   const MOOD_BY_SPEAKER = {
     "Эльф-диспетчер": {
-      excited: "../../img/stickers/dispatcher-03-shout-headset.webp",
-      serious: "../../img/stickers/dispatcher-01-strict.webp",
-      panic: "../../img/stickers/dispatcher-02-facepalm.webp",
+      excited: "../../img/stickers/kuzma-03-thumbs-up.webp",
+      serious: "../../img/stickers/kuzma-03-thumbs-up.webp",
+      panic: "../../img/stickers/kuzma-04-tangled-ribbon.webp",
     },
     "Стажёр Кузьма": {
-      laugh: "../../img/stickers/kuzma-02-guilty-grin.webp",
-      proud: "../../img/stickers/kuzma-03-thumbs-up.webp",
-      celebrate: "../../img/stickers/kuzma-03-thumbs-up.webp",
-      panic: "../../img/stickers/kuzma-01-running-boxes.webp",
-      wink: "../../img/stickers/kuzma-02-guilty-grin.webp",
-      thinking: "../../img/stickers/kuzma-04-tangled-ribbon.webp",
+      laugh: "../../img/stickers/dispatcher-04-suspicious.webp",
+      proud: "../../img/stickers/dispatcher-05-thumbs-up.webp",
+      celebrate: "../../img/stickers/dispatcher-05-thumbs-up.webp",
+      panic: "../../img/stickers/dispatcher-03-shout-headset.webp",
+      wink: "../../img/stickers/dispatcher-04-suspicious.webp",
+      thinking: "../../img/stickers/dispatcher-01-strict.webp",
     },
     "Лори": {
       sleepy: "../../img/stickers/lori-01-sleeping-gift.webp",
@@ -703,9 +702,6 @@
         if (seekRange) seekRange.value = String(chapterTime);
         if (subtitlesData) updateSubtitleAndMood(subtitlesData, chapterTime);
         startVoicePlayback(true);
-        if (ch.id === "finale" && stampOverlay) {
-          stampOverlay.classList.add("is-visible");
-        }
       });
       chaptersRow.appendChild(b);
     });
@@ -853,9 +849,6 @@
       if (voiceDuckActive) {
         voiceDuckActive = false;
         duckPop(3.2);
-      }
-      if (stampOverlay && data.stampOnAudioEnd) {
-        stampOverlay.classList.add("is-visible");
       }
       setVoiceUi(false, false);
     });
@@ -1120,9 +1113,6 @@
 
   function markFoundAndScroll(playCelebration) {
     if (riddlePanel) riddlePanel.hidden = false;
-    if (stampOverlay && data.stampOnReveal) {
-      stampOverlay.classList.add("is-visible");
-    }
     if (celebrationBanner) celebrationBanner.hidden = false;
     if (playCelebration && !state.riddleVisited) {
       state.riddleVisited = true;
@@ -1151,7 +1141,6 @@
   }
 
   if (state.riddleVisited) {
-    if (stampOverlay && data.stampOnReveal) stampOverlay.classList.add("is-visible");
     if (celebrationBanner) celebrationBanner.hidden = false;
   }
 

@@ -421,29 +421,6 @@ body.has-tester-bar .first-screen {
   }
 }
 
-.stamp-overlay {
-  position: absolute;
-  right: 2px;
-  bottom: 4px;
-  width: 148px;
-  max-width: 52%;
-  pointer-events: none;
-  opacity: 0;
-  transform: scale(1.5) rotate(-14deg);
-  transition: opacity 0.25s ease, transform 0.32s cubic-bezier(0.2, 1.4, 0.3, 1);
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.28));
-}
-
-.stamp-overlay.is-visible {
-  opacity: 0.96;
-  transform: scale(1) rotate(-7deg);
-}
-
-.theme-terminal .stamp-overlay.is-visible,
-.theme-auto .stamp-overlay.is-visible {
-  filter: brightness(1.42) saturate(1.12) drop-shadow(0 0 10px rgba(246, 239, 224, 0.5));
-}
-
 /* Плавающие контролы прямо на сцене Точки 1 (Лори + переключатель эльфов) */
 .stage-overlay-row {
   width: 100%;
