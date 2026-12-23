@@ -244,6 +244,7 @@
 
   // DOM элементы
   const mascotImg = document.getElementById("mascotImg");
+  const sceneCameoImg = document.getElementById("sceneCameoImg");
   const stampOverlay = document.getElementById("stampOverlay");
   const musicBtn = document.getElementById("musicBtn");
   const musicLabel = document.getElementById("musicLabel");
@@ -415,7 +416,7 @@
       celebrate: "../../img/stickers/charger-06-charged.webp",
       panic: "../../img/stickers/charger-04-warning.webp",
       surprise: "../../img/stickers/charger-04-warning.webp",
-      warm: "../../img/stickers/reindeer-02-sunglasses-wheel.webp",
+      warm: "../../img/stickers/charger-01-flex.webp",
       wink: "../../img/stickers/charger-01-flex.webp",
       thinking: "../../img/stickers/santa-05-phone-think.webp",
     },
@@ -736,6 +737,20 @@
     }
   }
 
+  function updateSceneCameo(currentTime) {
+    if (!sceneCameoImg || !Array.isArray(data.cameos)) return;
+    const cameo = data.cameos.find(function (item) {
+      return currentTime >= item.start && currentTime < item.end;
+    });
+    if (!cameo) {
+      sceneCameoImg.hidden = true;
+      return;
+    }
+    if (sceneCameoImg.getAttribute("src") !== cameo.img) sceneCameoImg.src = cameo.img;
+    if (cameo.alt) sceneCameoImg.alt = cameo.alt;
+    sceneCameoImg.hidden = false;
+  }
+
   function preloadSubtitlesAndMoods(subData) {
     if (!subData || !Array.isArray(subData.cues)) return;
     subData.cues.forEach(function (c) {
@@ -797,6 +812,7 @@
     });
 
     voiceAudio.addEventListener("timeupdate", function () {
+      updateSceneCameo(voiceAudio.currentTime);
       if (!isSeeking && seekRange && isFinite(voiceAudio.duration) && voiceAudio.duration > 0) {
         seekRange.value = String(voiceAudio.currentTime);
         seekRange.max = String(voiceAudio.duration);

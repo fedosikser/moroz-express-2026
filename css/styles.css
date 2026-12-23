@@ -389,6 +389,24 @@ body.has-tester-bar .first-screen {
   cursor: pointer;
 }
 
+.scene-cameo {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: min(38%, 152px);
+  height: auto;
+  max-height: 165px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(10, 7, 6, 0.6));
+  animation: rubber-pop 0.38s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.scene-cameo[hidden] {
+  display: none;
+}
+
 .mascot-img.is-pop {
   animation: rubber-pop 0.38s cubic-bezier(0.22, 1.4, 0.36, 1);
 }
@@ -1959,6 +1977,7 @@ body.has-tester-bar .first-screen {
   .particle,
   .live-dot,
   .mascot-img.is-pop,
+  .scene-cameo,
   .mascot-img.is-talking,
   .hint-voice-mascot.is-talking,
   .wave.is-on i,

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,700;1,400&family=Rubik:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20261223-7" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20261223-9" />
 </head>
 <body class="theme-radio">
   <div class="scene-bg" style="background-image: url('../../img/bg/scene-00-hall.webp');" aria-hidden="true"></div>
@@ -42,6 +42,7 @@
       <section class="hero-stage" aria-label="Сцена с Дедом Морозом">
         <div class="mascot-wrap">
           <img id="mascotImg" class="mascot-img" src="../../img/stickers/santa-01-radio.webp" alt="Дед Мороз с рацией Мороз-1" width="300" height="300" />
+          <img id="sceneCameoImg" class="scene-cameo" src="../../img/stickers/reindeer-02-sunglasses-wheel.webp" alt="Олень стоит в новогодней пробке" width="160" height="160" hidden />
           <img id="stampOverlay" class="stamp-overlay" src="../../img/stamp-moroz-express.svg" alt="Штамп Доставлено досрочно" />
         </div>
       </section>
@@ -159,10 +160,13 @@
       bgAudio: "../../audio/bg-winter-music.mp3",
       revealSfx: "../../audio/sfx-radio-static.mp3",
       hintSfx: "../../audio/sfx-radio-static.mp3",
+      cameos: [
+        { start: 7.44, end: 17.52, img: "../../img/stickers/reindeer-02-sunglasses-wheel.webp", alt: "Олень стоит в новогодней пробке" }
+      ],
       cues: [
         { t: 0.0, img: "../../img/stickers/santa-01-radio.webp", alt: "Дед Мороз с рацией" },
         { t: 4.5, img: "../../img/stickers/santa-07-attention.webp", alt: "Дед Мороз выходит на связь" },
-        { t: 9.0, img: "../../img/stickers/reindeer-02-sunglasses-wheel.webp", alt: "Олень застрял в пробке" },
+        { t: 9.0, img: "../../img/stickers/santa-02-panic.webp", alt: "Дед Мороз рассказывает об оленях в пробке" },
         { t: 14.5, img: "../../img/stickers/tree-01-trumpet.webp", alt: "Праздничная ёлка с трубой" },
         { t: 21.0, img: "../../img/stickers/santa-02-panic.webp", alt: "Дед Мороз в панике" },
         { t: 26.5, img: "../../img/stickers/kuzma-06-snowdrift-dizzy.webp", alt: "Стажёр Кузьма в сугробе" },
@@ -192,6 +196,6 @@
       ]
     };
   </script>
-  <script src="../../js/quest.js?v=20261223-7"></script>
+  <script src="../../js/quest.js?v=20261223-9"></script>
 </body>
 </html>
