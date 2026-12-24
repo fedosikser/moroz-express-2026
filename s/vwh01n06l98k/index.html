@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Мороз-ТВ: срочный выпуск — ООО «Мороз Экспресс»</title>
+  <title>Мороз-ТВ: экстренное включение — ООО «Мороз Экспресс»</title>
   <link rel="icon" type="image/svg+xml" href="../../img/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,7 +48,7 @@
       <section class="stage-card">
         <div class="tv-ribbon">
           <span class="tv-tag">Срочно</span>
-          <span>Спецрепортаж из бани · Сухо и жарко</span>
+          <span>Спецрепортаж из бани · Экстренное включение</span>
         </div>
 
         <div class="live-subtitle" id="liveSubtitle" aria-live="polite">
@@ -59,48 +59,59 @@
           <p class="live-sub-text" id="liveSubText">В эфире срочная сводка «Мороз-ТВ»! Потоп окончательно побеждён, а самая большая посылка спасена!</p>
         </div>
 
-        <div class="player-box" role="region" aria-label="Заставка Мороз-ТВ">
+        <div class="player-box" role="region" aria-label="Выпуск Мороз-ТВ">
           <div class="player-row">
-            <button class="play-btn" id="playBtn" type="button" aria-label="Включить заставку">
+            <button class="play-btn" id="playBtn" type="button" aria-label="Включить выпуск Мороз-ТВ">
               <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
               </svg>
             </button>
             <div class="player-meta">
               <div class="player-title-row">
-                <span class="player-label" id="playerLabel">Заставка «Мороз-ТВ»</span>
+                <span class="player-label" id="playerLabel">Выпуск «Мороз-ТВ»</span>
               </div>
               <div class="scrubber-row">
                 <span class="time-label" id="curTime">0:00</span>
-                <input class="seek-range" id="seekRange" type="range" min="0" max="2" value="0" step="0.5" disabled aria-label="Заставка" />
-                <span class="time-label" id="durTime">0:02</span>
+                <input class="seek-range" id="seekRange" type="range" min="0" max="58" value="0" step="0.5" aria-label="Перемотка" />
+                <span class="time-label" id="durTime">0:58</span>
               </div>
             </div>
           </div>
+          <div class="chapters-row" id="chaptersRow" hidden></div>
+          <p class="player-error" id="playerError" hidden></p>
         </div>
 
         <button class="primary-btn" id="jumpTaskBtn" type="button">
-          <span>Завершить квест</span>
+          <span>Мы нашли посылку! ↓</span>
         </button>
       </section>
     </div>
 
-    <article class="below-fold-card" id="riddlePanel" hidden>
+    <article class="below-fold-card" id="riddlePanel">
       <div class="celebration-banner" id="celebrationBanner" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
           <polyline points="22 4 12 14.01 9 11.01"/>
         </svg>
-        <span>Самая большая посылка спасена!</span>
+        <span>Стоп! Камеры не выключаем — в списке осталась ещё одна коробка!</span>
       </div>
 
-      <h1 class="section-heading">Сводка с места событий</h1>
+      <h1 class="section-heading">Шестая коробка по ведомости</h1>
       <div class="transcript-body">
-        <p>Ещё раз обнимаем Катю и Сашу — пусть этот тёплый подарок собирает всю семью за столом так же уютно, как прошлогодний. Пора звать всех греться!</p>
-        <p>Служба «ООО Мороз Экспресс» благодарит всю семью за весёлый забег по дому и участку. Собирайтесь за общим столом, чтобы открыть все посылки и согреться!</p>
+        <p>Подождите, экстренное включение от директора! По ведомости осталась ещё одна, шестая коробка. Её получатель весь вечер помогал всем остальным и даже не подозревал, что в списке Деда Мороза есть и его имя.</p>
+        <p>Эта посылка забралась на самую вершину — туда, где без помощи с земли не дотянуться. Ищите в комнате главного координатора операции и не забудьте задрать голову!</p>
       </div>
-      <a class="primary-btn replay-link" href="../../replay/">Посмотреть, как это было</a>
-      <p class="card-lead">Сохраните ссылку, чтобы снова открыть любой этап.</p>
+
+      <h2 class="section-heading" style="font-size: 15.5px;">Подсказки (если застрянете)</h2>
+      <div class="hints-list" id="hintsContainer"></div>
+
+      <details class="full-transcript-details">
+        <summary>Показать всю сводку «Мороз-ТВ»</summary>
+        <div class="transcript-body">
+          <p>В эфире срочная сводка «Мороз-ТВ»! Наши корреспонденты передают из бани: потоп окончательно побеждён, а самая большая посылка спасена! Ещё раз обнимаем Катю и Сашу — пусть этот тёплый подарок собирает всю семью за столом так же уютно, как прошлогодний.</p>
+          <p>Но камеры не выключаем: по ведомости осталась шестая коробка для главного координатора сегодняшней операции!</p>
+        </div>
+      </details>
     </article>
 
     <footer class="page-footer">
@@ -108,13 +119,37 @@
     </footer>
   </main>
 
+
   <script>
     window.STATION_DATA = {
-      id: "point-5-preview",
+      id: "point-5",
+      hintPrefix: "05",
       particles: "spark",
-      previewAudioJingleOnly: "../../audio/sfx-news-jingle.mp3",
+      activeLabel: "В эфире · Мороз-ТВ",
+      voiceAudio: "../../audio/05-moroz-tv.mp3",
+      subtitlesJson: "../../audio/subtitles/05-moroz-tv.json",
+      subtitlesVtt: "../../audio/subtitles/05-moroz-tv.vtt",
       bgAudio: "../../audio/bg-point5-party.mp3?v=20261223-10",
-      revealSfx: "../../audio/sfx-found-chime.mp3"
+      revealSfx: "../../audio/sfx-news-jingle.mp3",
+      hintSfx: "../../audio/sfx-terminal-beep.mp3",
+      hintSpeaker: "Мороз-ТВ",
+      hints: [
+        {
+          label: "Подсказка 1",
+          subtitle: "Прямое включение",
+          text: "Загляните в комнату того, кто сегодня всё готовил вместе с Дедом Морозом."
+        },
+        {
+          label: "Подсказка 2",
+          subtitle: "Совет по технике безопасности",
+          text: "Понадобится табуретка или самый высокий человек в семье — смотрите на самый верх большого шкафа."
+        },
+        {
+          label: "Точный ответ",
+          subtitle: "Сводка редакции",
+          text: "Посылка лежит сверху на большом шкафу в комнате Жанны."
+        }
+      ]
     };
   </script>
   <script src="../../js/quest.js?v=20261223-21"></script>

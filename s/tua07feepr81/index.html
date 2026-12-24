@@ -57,6 +57,10 @@
     .stage-link:active {
       transform: scale(0.99);
     }
+    .stage-link--finale {
+      background: #fff4d2;
+      border-color: #9f271e;
+    }
     .stage-num {
       font-family: var(--font-mono);
       font-size: 12px;
@@ -83,7 +87,7 @@
     <header class="topbar">
       <div class="station-pill">
         <span class="live-dot" aria-hidden="true"></span>
-        <span>Отладка · Режим тестировщика</span>
+        <span>Отладка · Полный маршрут 0–6</span>
       </div>
     </header>
 
@@ -95,9 +99,9 @@
         </button>
       </div>
 
-      <h1 class="card-title">Сквозная проверка без QR</h1>
+      <h1 class="card-title">Сквозная проверка без QR (0–6)</h1>
       <p class="card-lead">
-        При заходе сюда в вашем браузере включилась нижняя панель переключения этапов («← Пред.» / «След. →»). У обычных игроков без этой ссылки панели нет.
+        Включена нижняя панель переключения всех 7 этапов («← Пред.» / «След. →»), включая полный выпуск «Мороз-ТВ» и тайный финал Точки 6. В публичной ветке <code>main</code> Точка 6 скрыта до финального запуска.
       </p>
 
       <a class="primary-btn" id="startRunLink" href="../x6ozutl7c9e5/" style="text-decoration:none;">
@@ -128,7 +132,8 @@
         { id: "point-2", slug: "qdal6xrmkpgj", title: "Точка 2 · Автоответчик" },
         { id: "point-3", slug: "o52rx4h3lta7", title: "Точка 3 · Терминал" },
         { id: "point-4", slug: "up0p6xl9qp71", title: "Точка 4 · Бортовой ПК" },
-        { id: "point-5-preview", slug: "vwh01n06l98k", title: "Точка 5 · Мороз-ТВ" }
+        { id: "point-5", slug: "vwh01n06l98k", title: "Точка 5 · Мороз-ТВ (полный)" },
+        { id: "point-6", slug: "aym7i1it9k9r", title: "Точка 6 · Финал (Жанна)", finale: true }
       ];
 
       function activateTester(on) {
@@ -167,9 +172,9 @@
 
       STAGES.forEach(function (s, idx) {
         var a = document.createElement("a");
-        a.className = "stage-link";
+        a.className = "stage-link" + (s.finale ? " stage-link--finale" : "");
         a.href = "../" + s.slug + "/";
-        a.innerHTML = '<span>' + s.title + '</span><span class="stage-num">' + (idx + 1) + "/6 →</span>";
+        a.innerHTML = '<span>' + s.title + '</span><span class="stage-num">' + (idx + 1) + "/" + STAGES.length + " →</span>";
         listEl.appendChild(a);
       });
 
@@ -195,6 +200,7 @@
           STAGES.forEach(function (s) {
             localStorage.removeItem("moroz_state_" + s.id);
           });
+          localStorage.removeItem("moroz_state_point-5-preview");
           localStorage.removeItem("moroz_sound_checked");
         } catch (_) {}
         msgEl.hidden = false;
